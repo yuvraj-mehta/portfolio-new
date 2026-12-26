@@ -12,7 +12,7 @@
     "ingest": "node src/services/rag/pipeline.service.js",
     "ingest:clean": "node src/services/clean-collection.js",
     "test:retrieval": "node src/services/rag/test_retrieval.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@qdrant/js-client-rest": "^1.16.2",

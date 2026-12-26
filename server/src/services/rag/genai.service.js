@@ -1,11 +1,15 @@
 import OpenAI from "openai";
 import {
+  AI_CONFIG_ERROR,
   GENAI_PROVIDER,
   OPENAI_API_KEY,
   EMBEDDING_MODEL,
   CHAT_MODEL
 } from "../../config/envConfig.js";
 import { apiKeyManager } from "./apiKeyManager.js";
+
+// Keep standalone indexing and retrieval jobs strict about configuration.
+if (AI_CONFIG_ERROR) throw new Error(`AI configuration error: ${AI_CONFIG_ERROR}`);
 
 // Initialize OpenAI client if using OpenAI provider
 let openai = null;

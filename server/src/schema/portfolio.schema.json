@@ -3,6 +3,13 @@
   "title": "Portfolio Profile Schema",
   "description": "Schema for validating portfolio profile initialization data",
   "type": "object",
+  "definitions": {
+    "publicAsset": {
+      "type": "string",
+      "format": "uri-reference",
+      "pattern": "^(?:/[^/]|https?://[^/?#])"
+    }
+  },
   "properties": {
     "meta": {
       "type": "object",
@@ -62,6 +69,8 @@
         "workMode": {
           "type": "string"
         },
+        "profileImage": { "$ref": "#/definitions/publicAsset" },
+        "resume": { "$ref": "#/definitions/publicAsset" },
         "bio": {
           "type": "object",
           "properties": {
@@ -130,8 +139,10 @@
               "properties": {
                 "rating": { "type": "string" },
                 "maxRating": { "type": "string" },
+                "joined": { "type": "string" },
                 "problemsSolved": { "type": "string" },
                 "globalRanking": { "type": "string" },
+                "difficulty": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
                 "percentile": { "type": "string" }
               }
             },
@@ -140,6 +151,7 @@
               "properties": {
                 "rating": { "type": "string" },
                 "maxRating": { "type": "string" },
+                "joined": { "type": "string" },
                 "problemsSolved": { "type": "string" },
                 "stars": { "type": "string" },
                 "division": { "type": "string" }
@@ -150,6 +162,7 @@
               "properties": {
                 "rating": { "type": "string" },
                 "maxRating": { "type": "string" },
+                "joined": { "type": "string" },
                 "problemsSolved": { "type": "string" },
                 "rank": { "type": "string" }
               }
@@ -157,6 +170,7 @@
             "geeksforgeeks": {
               "type": "object",
               "properties": {
+                "joined": { "type": "string" },
                 "problemsSolved": { "type": "string" },
                 "rank": { "type": "string" }
               }
@@ -229,6 +243,8 @@
           "location": { "type": "string" },
           "period": { "type": "string" },
           "description": { "type": "string" },
+          "type": { "type": "string" },
+          "highlights": { "type": "array", "items": { "type": "string" } },
           "skills": { "type": "array", "items": { "type": "string" } }
         },
         "required": ["role", "organization"]
@@ -242,13 +258,33 @@
           "id": { "type": "string" },
           "name": { "type": "string" },
           "category": { "type": "string" },
+          "featured": { "type": "boolean" },
+          "image": { "$ref": "#/definitions/publicAsset" },
+          "preview": { "$ref": "#/definitions/publicAsset" },
           "description": { "type": "string" },
+          "contribution": { "type": "string", "minLength": 1 },
+          "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "problem": { "type": "string", "minLength": 1 },
+          "decision": { "type": "string", "minLength": 1 },
+          "limitation": { "type": "string", "minLength": 1 },
+          "demo": { "type": "string", "minLength": 1 },
+          "architecture": {
+            "type": "array", "minItems": 3,
+            "items": {
+              "type": "object", "required": ["title","detail"],
+              "properties": {
+                "title": { "type": "string", "minLength": 1 },
+                "detail": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
           "techStack": { "type": "array", "items": { "type": "string" } },
           "features": { "type": "array", "items": { "type": "string" } },
           "links": {
             "type": "object",
             "properties": {
               "live": { "type": "string", "format": "uri" },
+              "video": { "type": "string", "format": "uri", "pattern": "^https?://[^/?#]" },
               "github": { "type": "string", "format": "uri" }
             }
           },

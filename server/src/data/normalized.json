@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-06-13T15:40:37.641Z",
-  "count": 40,
+  "generatedAt": "2026-12-26T16:45:11.203Z",
+  "count": 43,
   "chunks": [
     {
       "id": "meta-profile-metadata-for-yuvraj-mehta",
@@ -10,7 +10,7 @@
       "tags": [
         "meta"
       ],
-      "text": "This profile belongs to Yuvraj Mehta and is currently at version 2f44d5aa.",
+      "text": "This profile belongs to Yuvraj Mehta. The profile version is 2026-12-26.",
       "meta": {},
       "shouldEmbed": false
     },
@@ -23,10 +23,10 @@
         "meta",
         "audit"
       ],
-      "text": "This profile is owned by Yuvraj Mehta and was last saved at 2025-12-27T13:38:55.515Z.",
+      "text": "The profile for Yuvraj Mehta was generated at 2026-12-26T16:45:10.000Z.",
       "meta": {
         "owner": "Yuvraj Mehta",
-        "savedAt": "2025-12-27T13:38:55.515Z"
+        "generatedAt": "2026-12-26T16:45:10.000Z"
       },
       "shouldEmbed": false
     },
@@ -38,7 +38,7 @@
       "tags": [
         "identity"
       ],
-      "text": "I am Yuvraj Mehta, a Full Stack Developer. I am a B.Tech Computer Science student at NIT Patna and currently based in Patna, India.",
+      "text": "I am Yuvraj Mehta, a Full Stack Developer. I study Computer Science and Engineering at NIT Patna. I am based in Patna, India.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -51,7 +51,7 @@
         "contact",
         "availability"
       ],
-      "text": "I can be contacted via email at yuvraj.mehta532@gmail.com and phone at +91-9334083113. I am currently Available and prefer Remote, Hybrid, Onsite work modes. I operate in the IST (UTC +5:30) timezone.",
+      "text": "You can email me at yuvraj.mehta532@gmail.com. My phone number is +91-9334083113. I am available. I am open to remote, hybrid, and onsite work. My time zone is IST (UTC +5:30).",
       "meta": {
         "email": "yuvraj.mehta532@gmail.com",
         "phone": "+91-9334083113",
@@ -97,7 +97,7 @@
         "bio",
         "intro"
       ],
-      "text": "B.Tech CS student at NIT Patna passionate about building full stack applications with a focus on user-friendly interfaces. Skilled in MERN Stack.",
+      "text": "I build real-time collaboration tools and cloud APIs. I’m studying computer science at NIT Patna, graduating in 2027.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -110,7 +110,7 @@
         "bio",
         "full"
       ],
-      "text": "Computer Science student at NIT Patna passionate about full stack development with a strong foundation in Data Structures & Algorithms. I approach technical challenges analytically and continually expand my skills in GenAI and modern web technologies. As a Robotics Club member, I've organized workshops and led teams building combat and soccer bots. Outside coding, I enjoy competitive programming and sports, having won Bronze in 50m Hurdles at NIT Patna Intramurals.",
+      "text": "I’m Yuvraj, a computer science student at NIT Patna, originally from Gaya, Bihar. I like working on problems where timing matters. In SyncSpace, that means keeping a whiteboard in sync during a video call. In Watt When, it means rescheduling a water heater without losing a neighbour’s decision.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -123,7 +123,7 @@
         "bio",
         "robotics"
       ],
-      "text": "As a Robotics Club member, I've organized workshops and led teams building combat and soccer bots. I believe in learning by doing and enjoy sharing knowledge with others through mentoring and technical discussions.",
+      "text": "At the Robotics Club, I’ve led teams building combat and soccer robots. I also teach other students how to design and program their first bots.",
       "meta": {},
       "shouldEmbed": false
     },
@@ -136,7 +136,7 @@
         "bio",
         "interests"
       ],
-      "text": "When I'm not coding, you can find me solving algorithmic challenges on competitive programming platforms, participating in hackathons, or running track. I won Bronze in 50m Hurdles at NIT Patna Intramurals!",
+      "text": "Away from my desk, I enjoy running hurdles and teaching science. I’ve also represented Poland at Model United Nations and won Best Delegate.",
       "meta": {},
       "shouldEmbed": false
     },
@@ -148,7 +148,7 @@
       "tags": [
         "career"
       ],
-      "text": "I am seeking Internship and Full-Time roles such as Software Engineer, Full Stack Developer, Backend Developer in domains including Web Development, Backend Systems, Distributed Systems, Generative AI.",
+      "text": "I am looking for internship and full-time roles. My target roles include Software Engineer, Full Stack Developer, and Backend Developer. I am interested in Web Development, Backend Systems, Distributed Systems, and Generative AI.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -160,7 +160,7 @@
       "tags": [
         "interest"
       ],
-      "text": "When I'm not coding, I enjoy Building combat & soccer bots.",
+      "text": "My interests include Robotics. Building combat & soccer bots.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -172,7 +172,7 @@
       "tags": [
         "interest"
       ],
-      "text": "When I'm not coding, I enjoy Bronze in 50m Hurdles.",
+      "text": "My interests include Athletics. Bronze in 50m Hurdles.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -184,7 +184,7 @@
       "tags": [
         "interest"
       ],
-      "text": "When I'm not coding, I enjoy LeetCode, Codeforces & more.",
+      "text": "My interests include Competitive Programming. LeetCode, Codeforces & more.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -196,7 +196,7 @@
       "tags": [
         "interest"
       ],
-      "text": "When I'm not coding, I enjoy Leading workshops.",
+      "text": "My interests include Mentoring. Leading workshops.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -208,7 +208,7 @@
       "tags": [
         "certification"
       ],
-      "text": "I completed Web Development Bootcamp from Udemy in 2023. Comprehensive full-stack web development course covering HTML, CSS, JavaScript, React, and Node.js",
+      "text": "I completed Web Development Bootcamp through Udemy in 2023. Comprehensive full-stack web development course covering HTML, CSS, JavaScript, React, and Node.js.",
       "meta": {
         "issuer": "Udemy",
         "year": "2023"
@@ -223,7 +223,7 @@
       "tags": [
         "education"
       ],
-      "text": "B.Tech in Computer Science and Engineering at National Institute of Technology, Patna. Duration: 2023 - 2027. Courses include Data Structures & Algorithms, Database Management Systems, Operating Systems, Computer Networks, Artificial Intelligence. Activities include Class Representative for CSE Department, Member of Technical Club, Competitive Programming Participant.",
+      "text": "B.Tech in Computer Science and Engineering at National Institute of Technology, Patna (2023 - 2027). My CGPA is 7.68/10. My courses included Data Structures & Algorithms, Database Management Systems, Operating Systems, Computer Networks, and Artificial Intelligence. My activities included Robotics Club, CSE class representative, and Volunteer science teacher.",
       "meta": {
         "location": "Patna, Bihar",
         "status": "current",
@@ -239,11 +239,11 @@
       "tags": [
         "education"
       ],
-      "text": "Class XII (CBSE) at Pragya Bharti Public School, Gaya. Duration: 2021 - 2022. Courses include Physics, Chemistry, Mathematics, English, Physical Education. Activities include academic coursework.",
+      "text": "Class XII (CBSE) at Pragya Bharti Public School, Gaya (2021 - 2022). I scored 88.8%. My courses included Physics, Chemistry, Mathematics, English, and Physical Education.",
       "meta": {
         "location": "Gaya, Bihar",
         "status": "completed",
-        "cgpa": "88.88%"
+        "percentage": "88.8%"
       },
       "shouldEmbed": true
     },
@@ -255,59 +255,35 @@
       "tags": [
         "education"
       ],
-      "text": "Class X (CBSE) at Pragya Bharti Public School, Gaya. Duration: 2019 - 2020. Courses include Science, Mathematics, Social Studies, English, Sanskrit, Information Technology. Activities include Science Exhibitions, Sports Competitions, Debate Competitions.",
+      "text": "Class X (CBSE) at Pragya Bharti Public School, Gaya (2019 - 2020). I scored 91.2%. My courses included Science, Mathematics, Social Studies, English, Sanskrit, and Information Technology. My activities included Science Exhibitions, Sports Competitions, and Debate Competitions.",
       "meta": {
         "location": "Gaya, Bihar",
         "status": "completed",
-        "cgpa": "91%"
+        "percentage": "91.2%"
       },
       "shouldEmbed": true
     },
     {
-      "id": "achievement-winner-model-united-nations",
+      "id": "achievement-best-delegate",
       "chunkType": "achievement",
       "source": "achievements",
-      "title": "Winner - Model United Nations",
+      "title": "Best Delegate",
       "tags": [
         "achievement"
       ],
-      "text": "I earned the Winner - Model United Nations in 2023. Represented the Republic of Poland at NIT Patna's Model United Nations. Earned the Best Delegate award for exceptional debate skills and impactful resolutions.",
+      "text": "Best Delegate (2023). Represented Poland in the UN Security Council at NIT Patna’s Model United Nations.",
       "meta": {},
       "shouldEmbed": true
     },
     {
-      "id": "achievement-technical-member",
+      "id": "achievement-bronze-medal-in-50-m-hurdles",
       "chunkType": "achievement",
       "source": "achievements",
-      "title": "Technical Member",
+      "title": "Bronze medal in 50 m hurdles",
       "tags": [
         "achievement"
       ],
-      "text": "I earned the Technical Member in 2023 - Present. Active member of the Robotics Club, led team building combat and soccer bots, organized workshops.",
-      "meta": {},
-      "shouldEmbed": true
-    },
-    {
-      "id": "achievement-class-representative",
-      "chunkType": "achievement",
-      "source": "achievements",
-      "title": "Class Representative",
-      "tags": [
-        "achievement"
-      ],
-      "text": "I earned the Class Representative in 2023 - 2024. Coordinated between faculty and students, organized department events for 3 semesters.",
-      "meta": {},
-      "shouldEmbed": true
-    },
-    {
-      "id": "achievement-bronze-medal-nit-patna-intramurals",
-      "chunkType": "achievement",
-      "source": "achievements",
-      "title": "Bronze Medal - NIT Patna Intramurals",
-      "tags": [
-        "achievement"
-      ],
-      "text": "I earned the Bronze Medal - NIT Patna Intramurals in 2023. Won Bronze in 50m Hurdles at the university sports event.",
+      "text": "Bronze medal in 50 m hurdles (2023). Placed third at the NIT Patna intramural athletics meet.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -320,7 +296,7 @@
         "leetcode",
         "competitive-programming"
       ],
-      "text": "I have a LeetCode rating of 1659 with a maximum rating of 1693. I rank in the top Top 16.4% globally with a global rank of 128980 and have solved 371 problems.",
+      "text": "I have solved 479 problems on LeetCode. My LeetCode rating is 1835. My highest rating is 1835. I rank in the top 6.7%. My global rank is 211763.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -333,7 +309,7 @@
         "codechef",
         "competitive-programming"
       ],
-      "text": "I am a 2★ rated CodeChef programmer competing in Div 3. My rating is 1451 with a maximum of 1456.",
+      "text": "I have solved 42 problems on CodeChef. My CodeChef rating is 1490 (2★). My highest rating is 1512. I compete in Div 3.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -346,7 +322,7 @@
         "codeforces",
         "competitive-programming"
       ],
-      "text": "I have a Codeforces rating of 1030 with a maximum of 1085. My rank is Newbie and I have solved 27 problems.",
+      "text": "I have solved 51 problems on Codeforces. My Codeforces rating is 1180. My highest rating is 1180. My rank is Newbie.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -354,12 +330,12 @@
       "id": "stat-geeksforgeeks-performance",
       "chunkType": "stat",
       "source": "achievements",
-      "title": "GeeksForGeeks Performance",
+      "title": "GeeksforGeeks Performance",
       "tags": [
         "geeksforgeeks",
         "competitive-programming"
       ],
-      "text": "I have solved 130 problems on GeeksForGeeks and hold a global rank of 1058.",
+      "text": "I have solved 317 problems on GeeksforGeeks. My institute rank is 438.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -371,26 +347,25 @@
       "tags": [
         "stats"
       ],
-      "text": "I have over 2+ years of coding experience, made more than 500+ commits, and solved over 500+ algorithmic problems.",
+      "text": "I have solved 889 problems across LeetCode, CodeChef, Codeforces, and GeeksforGeeks. I have 2+ years of coding experience. I have made 500+ commits.",
       "meta": {},
       "shouldEmbed": true
     },
     {
-      "id": "experience-technical-member-at-robotics-club-nit-patna",
+      "id": "experience-sanchar-mitra-at-department-of-telecommunications-government-of-india",
       "chunkType": "experience",
       "source": "experience",
-      "title": "Technical Member at Robotics Club, NIT Patna",
+      "title": "Sanchar Mitra at Department of Telecommunications, Government of India",
       "tags": [
         "experience"
       ],
-      "text": "As a Technical Member at Robotics Club, NIT Patna, I Organized and facilitated 3+ workshops on designing and building robotic bots. Led a team of 4 to build a combat-ready battle bot, achieving 4th place among 15+ teams at NIT Patna's tech fest. Directed a team of 3 in designing and developing a soccer bot for the annual tech fest, enhancing hands-on robotics and teamwork skills.",
+      "text": "Sanchar Mitra at Department of Telecommunications, Government of India (Aug 2025 – Present). NIT Patna nominated me to help run public awareness sessions on telecom fraud prevention and digital safety in Bihar. Nominated by NIT Patna. Telecom fraud prevention in Bihar.",
       "meta": {
         "skills": [
-          "Arduino",
-          "Mechanical Design",
-          "Team Leadership"
+          "Public outreach",
+          "Digital literacy"
         ],
-        "location": "NIT Patna"
+        "location": "Bihar, India"
       },
       "shouldEmbed": true
     },
@@ -402,35 +377,49 @@
       "tags": [
         "experience"
       ],
-      "text": "As a Class Representative at Computer Science Department, NIT Patna, I Served as the official representative for the Computer Science Engineering department for 3 consecutive semesters. Coordinated communication between faculty and students, organized department events and academic activities. Facilitated student concerns and feedback to administration, contributing to improved academic environment and student satisfaction.",
+      "text": "Class Representative at Computer Science Department, NIT Patna (Aug 2023 – Jan 2025). I represented my class for three semesters, brought student feedback to faculty and coordinated departmental events. Three semesters as class representative. Student feedback and department events.",
       "meta": {
         "skills": [
           "Communication",
-          "Leadership",
-          "Event Management",
-          "Problem Resolution"
+          "Event planning"
         ],
-        "location": "NIT Patna"
+        "location": "Patna, India"
       },
       "shouldEmbed": true
     },
     {
-      "id": "experience-team-leader-at-hackathons-including-smart-india-hackathon",
+      "id": "experience-team-leader-at-hackathons-at-nit-patna",
       "chunkType": "experience",
       "source": "experience",
-      "title": "Team Leader at Hackathons (including Smart India Hackathon)",
+      "title": "Team Leader at Hackathons at NIT Patna",
       "tags": [
         "experience"
       ],
-      "text": "As a Team Leader at Hackathons (including Smart India Hackathon), I Led teams in 4 major hackathons, including the prestigious Smart India Hackathon. Guided my team to qualify at the internal NIT Patna hackathon and advance to the national level. Oversaw all phases from ideation to development and presentation, ensuring effective collaboration and timely delivery of innovative solutions.",
+      "text": "Team Leader at Hackathons at NIT Patna (2023). I led teams in four hackathons. For Smart India Hackathon, I coordinated the prototype and presentation that took us through the internal selection round. Four hackathons. Cleared the internal Smart India Hackathon selection round.",
       "meta": {
         "skills": [
-          "Problem Solving",
-          "Team Management",
-          "Presentation",
-          "Innovation"
+          "Prototyping",
+          "Team leadership"
         ],
-        "location": "NIT Patna & Remote"
+        "location": "Patna, India"
+      },
+      "shouldEmbed": true
+    },
+    {
+      "id": "experience-volunteer-teacher-at-sankalp-nss-nit-patna",
+      "chunkType": "experience",
+      "source": "experience",
+      "title": "Volunteer Teacher at Sankalp, NSS NIT Patna",
+      "tags": [
+        "experience"
+      ],
+      "text": "Volunteer Teacher at Sankalp, NSS NIT Patna (Jan – Jun 2023). I taught science to Class 8 students for six months and later designed Sankalp’s science syllabus for the 2024–25 school year. Six months of Class 8 science. 2024–25 science syllabus.",
+      "meta": {
+        "skills": [
+          "Teaching",
+          "Curriculum design"
+        ],
+        "location": "Patna, India"
       },
       "shouldEmbed": true
     },
@@ -443,71 +432,130 @@
         "project",
         "summary"
       ],
-      "text": "I have built 4 software projects. My featured projects are: . All my projects include: BookHive, Portfolio Website, EcoGuardian, Stickify. These span areas such as Full Stack, Frontend.",
+      "text": "My portfolio includes 8 projects. Featured work includes Watt When, SyncSpace, BookHive, Developer Portfolio, and EcoGuardian. I also showcase Project Vasundhra, SmartStock, and Stickify.",
       "meta": {},
       "shouldEmbed": true
     },
     {
-      "id": "project-bookhive-live",
+      "id": "project-watt-when-demo",
       "chunkType": "project",
       "source": "projects",
-      "title": "BookHive — Live",
+      "title": "Watt When — Demo",
       "tags": [
         "project",
-        "Full Stack"
+        "Cloud"
       ],
-      "text": "One of my software projects is BookHive. I built BookHive, a full-stack library management system with distinct user and admin roles. It features book and PYQ management, a borrowing system, OTP-verified authentication, and separate dashboards. Built with React, Node.js, Express.js, and MongoDB.. I used React, Redux Toolkit, Node.js, Express, MongoDB, JWT to implement features such as Full-stack library management system, User and admin role management, Book and PYQ management, OTP-verified authentication, Separate user and admin dashboards.",
+      "text": "Watt When — A scheduler that helps neighbours stagger water heater start times to reduce peak electricity demand. On a team of four, I built the backend API, integrated the scheduler and deployed the app on AWS. A building can draw too much power when many heaters start together. Residents still need a say in when their own water heats up. An accepted time becomes a constraint. If another resident declines, the scheduler looks for a different volunteer without undoing earlier approvals. The projected peak depends on participation. The planner models demand and does not control physical heaters. Household — A resident accepts a later start or keeps the original slot. API Gateway — The browser sends that choice to the backend. Lambda — The scheduler recalculates which households can move. DynamoDB — Saved decisions survive the next scheduling pass. The project uses AWS Lambda, DynamoDB, JavaScript, API Gateway, and REST APIs. Residents keep their original time unless they opt in to a change. The scheduler keeps approved changes when it needs to find a new volunteer. The interactive demo models a building with 48 homes and shows the projected peak load.",
       "meta": {
-        "live": "https://bookhive-manager.vercel.app",
-        "github": "https://github.com/yuvraj-mehta/Byteverse_NandiNinjas"
+        "live": "https://main.d2ozb8upoupqmh.amplifyapp.com/#demo",
+        "github": "https://github.com/yuvraj-mehta/WinterHack",
+        "video": "https://youtu.be/H2VKlwOCpZw"
       },
       "shouldEmbed": true
     },
     {
-      "id": "project-portfolio-website-live",
+      "id": "project-syncspace-source-available",
       "chunkType": "project",
       "source": "projects",
-      "title": "Portfolio Website — Live",
-      "tags": [
-        "project",
-        "Frontend"
-      ],
-      "text": "One of my software projects is Portfolio Website. I built Portfolio Website, Personal developer portfolio showcasing projects and skills. Designed and built a responsive single-page portfolio with smooth animations and dynamic navigation. Integrated a contact form using EmailJS and added a downloadable resume feature.. I used React, Tailwind CSS, Framer Motion, Vite to implement features such as Responsive single-page portfolio, Smooth animations and dynamic navigation, Integrated contact form with EmailJS, Downloadable resume feature.",
-      "meta": {
-        "live": "https://yuvrajmehta.codes",
-        "github": "https://github.com/yuvraj-mehta/My-Portfolio"
-      },
-      "shouldEmbed": true
-    },
-    {
-      "id": "project-ecoguardian-live",
-      "chunkType": "project",
-      "source": "projects",
-      "title": "EcoGuardian — Live",
+      "title": "SyncSpace — Source available",
       "tags": [
         "project",
         "Full Stack"
       ],
-      "text": "One of my software projects is EcoGuardian. I built EcoGuardian, An online community platform empowering individuals to collaborate on environmental projects, report cleanliness issues, access educational resources, and drive positive change for a cleaner, greener future. 🌍. I used HTML, CSS, JavaScript, Node.js, Express, MongoDB to implement features such as Environmental community platform, Project collaboration features, Cleanliness issue reporting, Educational resources access.",
+      "text": "SyncSpace — Browser video calls with screen sharing, group chat and a whiteboard that everyone can draw on. I worked on the meeting interface and room server, fixed invitation links and debugged video calls. Camera feeds, chat messages and whiteboard strokes all need to reach the right people when someone joins a meeting. Video travels between peers. The room server handles small events such as joins and drawing strokes, keeping large video streams out of the whiteboard channel. Peer connections multiply as the room grows. The local drawing example shows synchronization without a camera or network session. Meeting room — A room link identifies the shared session. Socket.IO — The server groups participants and relays whiteboard events. WebRTC — PeerJS helps establish direct media connections between browsers. Canvas — Each participant replays drawing coordinates at their own screen size. Earlier names include Gatherly. The project uses WebRTC, Socket.IO, Node.js, PeerJS, and JavaScript. Participants can check their camera and microphone before joining. WebRTC carries peer-to-peer audio and video while Socket.IO keeps the room in sync. Participants can record a meeting locally in their browser.",
       "meta": {
-        "live": "https://yuvraj-mehta.github.io/EcoGuardian_prototype/",
+        "github": "https://github.com/yuvraj-mehta/SyncSpace-videoConferencing"
+      },
+      "shouldEmbed": true
+    },
+    {
+      "id": "project-bookhive-hackathon-project",
+      "chunkType": "project",
+      "source": "projects",
+      "title": "BookHive — Hackathon project",
+      "tags": [
+        "project",
+        "Full Stack"
+      ],
+      "text": "BookHive — A digital library where students borrow books, track returns and find past exam papers. I led a team of four on the admin dashboards and developed the REST APIs for borrowing, returns and overdue fines. Students need to know what they owe, while librarians need a reliable record of each loan, return and overdue charge. The server calculates fines from the due date. The interface can show an estimate while the same rule governs every recorded return. The calculator rounds a partial late hour up and adds 0.10 per hour. The example uses a sample loan and never changes a student account. React dashboard — A student checks loans or a librarian records a return. Redux Toolkit — The dashboard requests the latest borrowing state. Express API — The server checks the account and computes overdue charges. MongoDB — Borrow records retain the dates and book references. The project uses React, Node.js, MongoDB, Redux Toolkit, Express, JWT, and REST APIs. Students can browse past papers and check their borrowing history. Librarians manage accounts, books and overdue loans in a separate dashboard. Automated emails remind borrowers when books are overdue.",
+      "meta": {
+        "github": "https://github.com/yuvraj-mehta/Byteverse_NandiNinjas",
+        "live": "https://byteverse-nandi-ninjas.vercel.app/"
+      },
+      "shouldEmbed": true
+    },
+    {
+      "id": "project-project-vasundhra-hackathon-project",
+      "chunkType": "project",
+      "source": "projects",
+      "title": "Project Vasundhra — Hackathon project",
+      "tags": [
+        "project",
+        "Machine Learning"
+      ],
+      "text": "Project Vasundhra — A search engine that matches radar and optical satellite images of the same place. I built the retrieval dashboard, its page navigation and the controls for downloading individual matches. A radar image and an optical image can show the same place with very different textures. Matching pixels directly misses those relationships. Separate encoders let each sensor keep its own input format. A shared representation then makes cross-sensor similarity searches possible. The viewer compares the two repository samples. It runs no model and provides no measured retrieval accuracy. Sensor input — Select a radar or optical patch. Dual encoders — Sensor-specific networks extract visual features. Shared space — Projection heads turn each patch into a 512-dimensional vector. FAISS — The index ranks nearby vectors for inspection in the dashboard. The project uses Python, TorchGeo, FAISS, and PyTorch. Separate encoders map radar and optical images into a shared, 512-dimensional space. A FAISS index retrieves similar patches across sensors.",
+      "meta": {
+        "github": "https://github.com/yuvraj-mehta/satellite-retrieval"
+      },
+      "shouldEmbed": true
+    },
+    {
+      "id": "project-smartstock-prototype",
+      "chunkType": "project",
+      "source": "projects",
+      "title": "SmartStock — Prototype",
+      "tags": [
+        "project",
+        "Full Stack"
+      ],
+      "text": "SmartStock — An inventory dashboard for tracking orders, stock levels, transport and finances. I built dashboards for three user roles and connected the order, transport and finance modules through REST APIs. An item that has left the warehouse for a customer order cannot also count toward inventory available for sale. Tracking allocations separately makes a return explicit. A damaged return goes into its own count so future orders cannot reserve it. This walkthrough uses sample units. The prototype has no verified cost savings to report. Role dashboard — Staff and managers see actions appropriate to their work. REST API — Order and transport modules communicate allocation changes. Inventory — Available, allocated and damaged items have distinct counts. Audit log — Managers can trace changes to the inventory record. The project uses React, Redux, Node.js, MongoDB, Express, and REST APIs. Staff and managers see different dashboards and audit logs. Scheduled jobs and notifications track order updates.",
+      "meta": {
+        "github": "https://github.com/yuvraj-mehta/smartStock-prototype"
+      },
+      "shouldEmbed": true
+    },
+    {
+      "id": "project-developer-portfolio-source-available",
+      "chunkType": "project",
+      "source": "projects",
+      "title": "Developer Portfolio — Source available",
+      "tags": [
+        "project",
+        "Full Stack"
+      ],
+      "text": "Developer Portfolio — The site you’re browsing, with a searchable project collection and an assistant that answers questions about my work. I built the portfolio interface and connected chat history and offline answers to the same profile data. How can an animated portfolio stay easy to navigate while a new page loads and its controls appear at different times? Precomputing keyframes moves geometry calculations out of the animation loop. The page can mount while the compositor follows those paths. Frame timing varies by hardware. Static artwork and reduced motion keep every destination accessible. Router — Preload the requested page before starting the crossing. Flight path — Calculate a shared position and clock for the black hole. Web Animations — Each visible element receives a curved path based on its bounds. WebGL — The accretion disk renders independently where browser support allows. The project uses React, TypeScript, Vite, Express, Qdrant, WebGL, and Web Animations API. A bundled profile keeps the site usable even when the API is offline. The assistant can answer common questions from saved project and experience data. The black hole transition moves individual controls along a shared timeline.",
+      "meta": {
+        "github": "https://github.com/yuvraj-mehta/portfolio-new"
+      },
+      "shouldEmbed": true
+    },
+    {
+      "id": "project-ecoguardian-prototype",
+      "chunkType": "project",
+      "source": "projects",
+      "title": "EcoGuardian — Prototype",
+      "tags": [
+        "project",
+        "Full Stack"
+      ],
+      "text": "EcoGuardian — A community prototype for reporting local waste issues and organising neighbourhood cleanups. I helped set up the project repository and documented the prototype, including its demonstration and setup links. A resident who spots dumped waste needs a way to identify a local issue and find a community effort to help. Separate reporting from joining a project. Someone who cannot volunteer can still contribute useful information about an issue. This local walkthrough illustrates the proposed community workflow. It never files a public report. Report — The prototype collects a description of a local issue. Project directory — Residents explore nearby cleanup initiatives. Community — A participant can choose an initiative and learn how to help. The project uses JavaScript, Express, MongoDB, HTML, and CSS. Residents can report issues and find projects near them. Educational resources explain how to get involved.",
+      "meta": {
         "github": "https://github.com/yuvraj-mehta/EcoGuardian_prototype"
       },
       "shouldEmbed": true
     },
     {
-      "id": "project-stickify-live",
+      "id": "project-stickify-demo",
       "chunkType": "project",
       "source": "projects",
-      "title": "Stickify — Live",
+      "title": "Stickify — Demo",
       "tags": [
         "project",
         "Frontend"
       ],
-      "text": "One of my software projects is Stickify. I built Stickify, This is a simple notes application built with React and Vite. It allows users to create, update, delete, and manage notes with different colors. The application uses Appwrite as the backend service for managing notes.. I used React, Vite, Tailwind CSS, Appwrite to implement features such as Simple notes application, Create, update, delete notes, Color-coded note organization, Appwrite backend integration.",
+      "text": "Stickify — A colour-coded notes app for capturing ideas and keeping related notes together. A growing collection of short notes becomes hard to scan when every item looks the same. Putting color on the note itself makes grouping visible without opening a separate organizer. The example also names each color in text. The demo uses temporary browser state. It never writes to a personal account. Editor — Capture a short piece of text and assign a color. React — The note list displays content and color together. Appwrite — The original application uses a hosted backend for notes. The project uses React, Appwrite, Tailwind CSS, and Vite. Create, edit and delete notes. Choose a colour for each note and save changes in Appwrite.",
       "meta": {
-        "live": "https://stickify-git-master-yuvraj-mehtas-projects.vercel.app/",
-        "github": "https://github.com/yuvraj-mehta/Stickify"
+        "live": "https://stickify-git-master-yuvraj-mehtas-projects.vercel.app/"
       },
       "shouldEmbed": true
     },
@@ -520,7 +568,7 @@
         "skills",
         "frontend"
       ],
-      "text": "I am proficient in React, JavaScript, TypeScript, HTML5, CSS3, Tailwind CSS, Next.js, Redux, Vue.",
+      "text": "I work with React, JavaScript, TypeScript, HTML5, CSS3, Tailwind CSS, Next.js, Redux, and Vue.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -533,7 +581,7 @@
         "skills",
         "backend"
       ],
-      "text": "I am proficient in Node.js, RESTful APIs, Express.js.",
+      "text": "I work with Node.js, Express, REST APIs, Socket.IO, WebRTC, AWS Lambda, and API Gateway.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -546,7 +594,7 @@
         "skills",
         "database"
       ],
-      "text": "I am proficient in MongoDB, SQL, Database Design.",
+      "text": "I work with MongoDB, SQL, DynamoDB, and Database design.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -559,7 +607,7 @@
         "skills",
         "languages"
       ],
-      "text": "I am proficient in JavaScript, TypeScript, C++, Java, Python.",
+      "text": "I work with JavaScript, TypeScript, C++, Java, and Python.",
       "meta": {},
       "shouldEmbed": true
     },
@@ -572,7 +620,7 @@
         "skills",
         "tools"
       ],
-      "text": "I am proficient in Git & GitHub, VS Code, Webpack, Docker.",
+      "text": "I work with Git, GitHub, Docker, Postman, Vite, VS Code, and Webpack.",
       "meta": {},
       "shouldEmbed": true
     }

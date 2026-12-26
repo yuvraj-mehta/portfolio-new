@@ -1,92 +1,42 @@
-import { createContext, useContext, useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
+import { createContext, useContext, useLayoutEffect, useState, type ReactNode } from "react";
 
-type Theme = 'cyberpunk' | 'ocean-depth' | 'midnight' | 'cosmic' | 'cosmic-white';
+const themes = [
+  { id: "dusk", name: "Dusk", description: "Starlight on black" },
+  { id: "daylight", name: "Daylight", description: "Purple on soft white" },
+  { id: "midnight", name: "Midnight", description: "Silver on black" },
+  { id: "cosmic", name: "Cosmic", description: "Sky blue on midnight blue" },
+  { id: "cosmic-white", name: "Cosmic White", description: "Moonlight gold on black" },
+  { id: "ocean-depth", name: "Ocean Depth", description: "Sky blue on deep teal" },
+  { id: "cyberpunk", name: "Cyberpunk", description: "Mint on blue-black" },
+] as const;
 
-interface ThemeContextType {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-  themes: Array<{
-    id: Theme;
-    name: string;
-    color: string;
-    description: string;
-  }>;
+type Theme = typeof themes[number]["id"];
+const ThemeContext = createContext<{ theme: Theme; setTheme: (theme: Theme) => void } | null>(null);
+
+function initialTheme(): Theme {
+  try {
+    const saved = localStorage.getItem("portfolio-theme");
+    return themes.find(t => t.id === saved)?.id ?? "dusk";
+  } catch {
+    return "dusk";
+  }
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
-// Revolutionary theme system with unique visual identities
-export const themes = [
-  {
-    id: 'cyberpunk' as Theme,
-    name: 'Cyberpunk',
-    color: 'hsl(180, 100%, 50%)',
-    description: 'Futuristic hacker aesthetic with neon grids'
-  },
-  {
-    id: 'ocean-depth' as Theme,
-    name: 'Ocean Depth',
-    color: 'hsl(205, 100%, 45%)',
-    description: 'Deep blue ocean with aquatic vibes'
-  },
-  {
-    id: 'midnight' as Theme,
-    name: 'Midnight',
-    color: 'hsl(0, 0%, 8%)',
-    description: 'True dark theme with striking neon accents'
-  },
-  {
-    id: 'cosmic' as Theme,
-    name: 'Cosmic',
-    color: 'hsl(200, 100%, 50%)',
-    description: 'Pitch black universe with stars and nebula'
-  },
-  {
-    id: 'cosmic-white' as Theme,
-    name: 'Cosmic White',
-    color: 'hsl(45, 100%, 65%)',
-    description: 'Black night sky with white moon, stars, and golden accents'
-  }
-];
-
-export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const [theme, setTheme] = useState<Theme>('cosmic-white');
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('portfolio-theme') as Theme;
-    if (savedTheme && themes.find(t => t.id === savedTheme)) {
-      setTheme(savedTheme);
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [theme, setTheme] = useState(initialTheme);
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      // Storage may be disabled. Theme changes still work for this session.
     }
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem('portfolio-theme', theme);
-
-    // Remove all theme classes
-    document.documentElement.removeAttribute('data-theme');
-
-    // Apply new theme
-    document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+  return <ThemeContext.Provider value={{theme, setTheme}}>{children}</ThemeContext.Provider>;
+}
 
-  const value = {
-    theme,
-    setTheme,
-    themes
-  };
-
-  return (
-    <ThemeContext.Provider value={value}>
-      {children}
-    </ThemeContext.Provider>
-  );
-};
-
-export const useTheme = () => {
-  const context = useContext(ThemeContext);
-  if (context === undefined) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
-  return context;
-};
+export function useTheme() {
+  const value = useContext(ThemeContext);
+  if (!value) throw new Error("Missing ThemeProvider");
+  return { ...value, themes };
+}

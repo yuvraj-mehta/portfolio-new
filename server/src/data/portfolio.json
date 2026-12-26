@@ -1,15 +1,15 @@
 {
   "meta": {
     "owner": "Yuvraj Mehta",
-    "generatedAt": "2025-12-27T08:11:58.369Z",
-    "source": "src/data consolidated",
-    "version": "2f44d5aa"
+    "generatedAt": "2026-12-26T16:45:10.000Z",
+    "source": "server/src/data/portfolio.json",
+    "version": "2026-12-26"
   },
   "personalInfo": {
     "name": "Yuvraj Mehta",
     "title": "Full Stack Developer",
     "subtitle": "B.Tech CS Student • NIT Patna",
-    "tagline": "Full Stack Developer • B.Tech CS Student • NIT Patna • Passionate about creating impactful digital solutions",
+    "tagline": "Full Stack Developer and computer science student at NIT Patna. I build real-time web applications and the APIs behind them.",
     "email": "yuvraj.mehta532@gmail.com",
     "phone": "+91-9334083113",
     "location": "Gaya, Bihar, India",
@@ -19,13 +19,13 @@
     "course": "Computer Science and Engineering",
     "availability": "Available",
     "workMode": "Remote",
-    "profileImage": "https://images.pexels.com/photos/32326782/pexels-photo-32326782.jpeg",
-    "resume": "/src/assets/Yuvraj_Resume.pdf",
+    "profileImage": "/art/yuvraj.jpg",
+    "resume": "/Yuvraj_Resume.pdf",
     "bio": {
-      "intro": "B.Tech CS student at NIT Patna passionate about building full stack applications with a focus on user-friendly interfaces. Skilled in MERN Stack.",
-      "full": "Computer Science student at NIT Patna passionate about full stack development with a strong foundation in Data Structures & Algorithms. I approach technical challenges analytically and continually expand my skills in GenAI and modern web technologies. As a Robotics Club member, I've organized workshops and led teams building combat and soccer bots. Outside coding, I enjoy competitive programming and sports, having won Bronze in 50m Hurdles at NIT Patna Intramurals.",
-      "robotics": "As a Robotics Club member, I've organized workshops and led teams building combat and soccer bots. I believe in learning by doing and enjoy sharing knowledge with others through mentoring and technical discussions.",
-      "interests": "When I'm not coding, you can find me solving algorithmic challenges on competitive programming platforms, participating in hackathons, or running track. I won Bronze in 50m Hurdles at NIT Patna Intramurals!"
+      "intro": "I build real-time collaboration tools and cloud APIs. I’m studying computer science at NIT Patna, graduating in 2027.",
+      "full": "I’m Yuvraj, a computer science student at NIT Patna, originally from Gaya, Bihar. I like working on problems where timing matters. In SyncSpace, that means keeping a whiteboard in sync during a video call. In Watt When, it means rescheduling a water heater without losing a neighbour’s decision.",
+      "robotics": "At the Robotics Club, I’ve led teams building combat and soccer robots. I also teach other students how to design and program their first bots.",
+      "interests": "Away from my desk, I enjoy running hurdles and teaching science. I’ve also represented Poland at Model United Nations and won Best Delegate."
     }
   },
   "careerPreferences": {
@@ -96,59 +96,50 @@
         "maxRating": "1835",
         "problemsSolved": "479",
         "globalRanking": "211763",
-        "percentile": "Top 6.7%"
+        "percentile": "Top 6.7%",
+        "joined": "Jan 2023",
+        "difficulty": {
+          "easy": 189,
+          "medium": 264,
+          "hard": 26
+        }
       },
       "codechef": {
         "rating": "1490",
         "maxRating": "1512",
         "problemsSolved": "42",
         "stars": "2★",
-        "division": "Div 3"
+        "division": "Div 3",
+        "joined": "Feb 2023"
       },
       "codeforces": {
-        "rating": "1133",
-        "maxRating": "1133",
-        "problemsSolved": "47",
-        "rank": "Newbie"
+        "rating": "1180",
+        "maxRating": "1180",
+        "problemsSolved": "51",
+        "rank": "Newbie",
+        "joined": "Apr 2023"
       },
       "geeksforgeeks": {
-        "problemsSolved": "252",
-        "rank": "599"
+        "problemsSolved": "317",
+        "rank": "438",
+        "joined": "Mar 2023"
       }
     },
     "overallStats": {
       "yearsExperience": "2+",
       "commits": "500+",
-      "totalProblemsSolved": "800+"
+      "totalProblemsSolved": "889"
     },
     "awards": [
       {
-        "id": "award-mun-best-delegate",
-        "title": "Winner - Model United Nations",
-        "category": "competition",
+        "title": "Best Delegate",
         "year": "2023",
-        "description": "Represented the Republic of Poland at NIT Patna's Model United Nations. Earned the Best Delegate award for exceptional debate skills and impactful resolutions."
+        "description": "Represented Poland in the UN Security Council at NIT Patna’s Model United Nations."
       },
       {
-        "id": "award-robotics-technical-member",
-        "title": "Technical Member",
-        "category": "technical",
-        "year": "2023 - Present",
-        "description": "Active member of the Robotics Club, led team building combat and soccer bots, organized workshops."
-      },
-      {
-        "id": "award-class-representative",
-        "title": "Class Representative",
-        "category": "leadership",
-        "year": "2023 - 2024",
-        "description": "Coordinated between faculty and students, organized department events for 3 semesters."
-      },
-      {
-        "id": "award-bronze-intramurals",
-        "title": "Bronze Medal - NIT Patna Intramurals",
-        "category": "sports",
+        "title": "Bronze medal in 50 m hurdles",
         "year": "2023",
-        "description": "Won Bronze in 50m Hurdles at the university sports event."
+        "description": "Placed third at the NIT Patna intramural athletics meet."
       }
     ]
   },
@@ -177,14 +168,12 @@
         "Artificial Intelligence"
       ],
       "activities": [
-        "Class Representative for CSE Department",
-        "Member of Technical Club",
-        "Competitive Programming Participant"
+        "Robotics Club",
+        "CSE class representative",
+        "Volunteer science teacher"
       ],
       "achievements": [
-        "Maintaining CGPA of 7.68/10",
-        "Class Representative for CSE Department",
-        "MUN Best Delegate Award"
+        "Best Delegate at Model United Nations"
       ]
     },
     {
@@ -194,7 +183,7 @@
       "location": "Gaya, Bihar",
       "duration": "2021 - 2022",
       "status": "completed",
-      "percentage": "88.88%",
+      "percentage": "88.8%",
       "courses": [
         "Physics",
         "Chemistry",
@@ -204,8 +193,7 @@
       ],
       "activities": [],
       "achievements": [
-        "Scored 88.88% in CBSE Class 12",
-        "School Merit List"
+        "School merit list"
       ]
     },
     {
@@ -215,7 +203,7 @@
       "location": "Gaya, Bihar",
       "duration": "2019 - 2020",
       "status": "completed",
-      "percentage": "91%",
+      "percentage": "91.2%",
       "courses": [
         "Science",
         "Mathematics",
@@ -229,176 +217,451 @@
         "Sports Competitions",
         "Debate Competitions"
       ],
-      "achievements": [
-        "Scored 91% in CBSE Class 10"
-      ]
+      "achievements": []
     }
   ],
   "experience": [
     {
-      "role": "Technical Member",
-      "organization": "Robotics Club, NIT Patna",
-      "location": "NIT Patna",
-      "period": "December 2023 - Present",
-      "type": "Technical",
-      "status": "Currently Active",
-      "description": "Organized and facilitated 3+ workshops on designing and building robotic bots. Led a team of 4 to build a combat-ready battle bot, achieving 4th place among 15+ teams at NIT Patna's tech fest. Directed a team of 3 in designing and developing a soccer bot for the annual tech fest, enhancing hands-on robotics and teamwork skills.",
-      "highlights": [
-        "4th place in tech fest",
-        "3+ workshops organized",
-        "Team of 4-7 members"
-      ],
+      "role": "Sanchar Mitra",
+      "organization": "Department of Telecommunications, Government of India",
+      "location": "Bihar, India",
+      "period": "Aug 2025 – Present",
+      "description": "NIT Patna nominated me to help run public awareness sessions on telecom fraud prevention and digital safety in Bihar.",
       "skills": [
-        "Arduino",
-        "Mechanical Design",
-        "Team Leadership"
+        "Public outreach",
+        "Digital literacy"
+      ],
+      "type": "Public service",
+      "highlights": [
+        "Nominated by NIT Patna",
+        "Telecom fraud prevention in Bihar"
       ]
     },
     {
       "role": "Class Representative",
       "organization": "Computer Science Department, NIT Patna",
-      "location": "NIT Patna",
-      "period": "2023 - 2024",
-      "type": "Leadership",
-      "status": "Completed",
-      "description": "Served as the official representative for the Computer Science Engineering department for 3 consecutive semesters. Coordinated communication between faculty and students, organized department events and academic activities. Facilitated student concerns and feedback to administration, contributing to improved academic environment and student satisfaction.",
-      "highlights": [
-        "3 semesters of service",
-        "Faculty-student coordination",
-        "Department event organization"
-      ],
+      "location": "Patna, India",
+      "period": "Aug 2023 – Jan 2025",
+      "description": "I represented my class for three semesters, brought student feedback to faculty and coordinated departmental events.",
       "skills": [
         "Communication",
-        "Leadership",
-        "Event Management",
-        "Problem Resolution"
+        "Event planning"
+      ],
+      "type": "Leadership",
+      "highlights": [
+        "Three semesters as class representative",
+        "Student feedback and department events"
       ]
     },
     {
       "role": "Team Leader",
-      "organization": "Hackathons (including Smart India Hackathon)",
-      "location": "NIT Patna & Remote",
+      "organization": "Hackathons at NIT Patna",
+      "location": "Patna, India",
       "period": "2023",
-      "type": "Leadership",
-      "description": "Led teams in 4 major hackathons, including the prestigious Smart India Hackathon. Guided my team to qualify at the internal NIT Patna hackathon and advance to the national level. Oversaw all phases from ideation to development and presentation, ensuring effective collaboration and timely delivery of innovative solutions.",
-      "highlights": [
-        "National level qualification",
-        "4 major hackathons",
-        "End-to-end project management"
-      ],
+      "description": "I led teams in four hackathons. For Smart India Hackathon, I coordinated the prototype and presentation that took us through the internal selection round.",
       "skills": [
-        "Problem Solving",
-        "Team Management",
-        "Presentation",
-        "Innovation"
+        "Prototyping",
+        "Team leadership"
+      ],
+      "type": "Leadership",
+      "highlights": [
+        "Four hackathons",
+        "Cleared the internal Smart India Hackathon selection round"
+      ]
+    },
+    {
+      "role": "Volunteer Teacher",
+      "organization": "Sankalp, NSS NIT Patna",
+      "location": "Patna, India",
+      "period": "Jan – Jun 2023",
+      "description": "I taught science to Class 8 students for six months and later designed Sankalp’s science syllabus for the 2024–25 school year.",
+      "skills": [
+        "Teaching",
+        "Curriculum design"
+      ],
+      "type": "Teaching",
+      "highlights": [
+        "Six months of Class 8 science",
+        "2024–25 science syllabus"
       ]
     }
   ],
   "projects": [
     {
+      "id": "watt-when",
+      "name": "Watt When",
+      "category": "Cloud",
+      "featured": true,
+      "image": "/art/watt-when.webp",
+      "description": "A scheduler that helps neighbours stagger water heater start times to reduce peak electricity demand.",
+      "contribution": "On a team of four, I built the backend API, integrated the scheduler and deployed the app on AWS.",
+      "techStack": [
+        "AWS Lambda",
+        "DynamoDB",
+        "JavaScript",
+        "API Gateway",
+        "REST APIs"
+      ],
+      "features": [
+        "Residents keep their original time unless they opt in to a change.",
+        "The scheduler keeps approved changes when it needs to find a new volunteer.",
+        "The interactive demo models a building with 48 homes and shows the projected peak load."
+      ],
+      "links": {
+        "live": "https://main.d2ozb8upoupqmh.amplifyapp.com/#demo",
+        "github": "https://github.com/yuvraj-mehta/WinterHack",
+        "video": "https://youtu.be/H2VKlwOCpZw"
+      },
+      "status": "Demo",
+      "problem": "A building can draw too much power when many heaters start together. Residents still need a say in when their own water heats up.",
+      "architecture": [
+        {
+          "title": "Household",
+          "detail": "A resident accepts a later start or keeps the original slot."
+        },
+        {
+          "title": "API Gateway",
+          "detail": "The browser sends that choice to the backend."
+        },
+        {
+          "title": "Lambda",
+          "detail": "The scheduler recalculates which households can move."
+        },
+        {
+          "title": "DynamoDB",
+          "detail": "Saved decisions survive the next scheduling pass."
+        }
+      ],
+      "decision": "An accepted time becomes a constraint. If another resident declines, the scheduler looks for a different volunteer without undoing earlier approvals.",
+      "limitation": "The projected peak depends on participation. The planner models demand and does not control physical heaters.",
+      "demo": "Shift a heater out of the evening peak"
+    },
+    {
+      "id": "syncspace",
+      "name": "SyncSpace",
+      "category": "Full Stack",
+      "featured": true,
+      "image": "/art/gatherly.webp",
+      "description": "Browser video calls with screen sharing, group chat and a whiteboard that everyone can draw on.",
+      "techStack": [
+        "WebRTC",
+        "Socket.IO",
+        "Node.js",
+        "PeerJS",
+        "JavaScript"
+      ],
+      "features": [
+        "Participants can check their camera and microphone before joining.",
+        "WebRTC carries peer-to-peer audio and video while Socket.IO keeps the room in sync.",
+        "Participants can record a meeting locally in their browser."
+      ],
+      "links": {
+        "github": "https://github.com/yuvraj-mehta/SyncSpace-videoConferencing"
+      },
+      "status": "Source available",
+      "aliases": [
+        "Gatherly"
+      ],
+      "contribution": "I worked on the meeting interface and room server, fixed invitation links and debugged video calls.",
+      "problem": "Camera feeds, chat messages and whiteboard strokes all need to reach the right people when someone joins a meeting.",
+      "architecture": [
+        {
+          "title": "Meeting room",
+          "detail": "A room link identifies the shared session."
+        },
+        {
+          "title": "Socket.IO",
+          "detail": "The server groups participants and relays whiteboard events."
+        },
+        {
+          "title": "WebRTC",
+          "detail": "PeerJS helps establish direct media connections between browsers."
+        },
+        {
+          "title": "Canvas",
+          "detail": "Each participant replays drawing coordinates at their own screen size."
+        }
+      ],
+      "decision": "Video travels between peers. The room server handles small events such as joins and drawing strokes, keeping large video streams out of the whiteboard channel.",
+      "limitation": "Peer connections multiply as the room grows. The local drawing example shows synchronization without a camera or network session.",
+      "demo": "Draw once, see it on two screens"
+    },
+    {
       "id": "bookhive",
       "name": "BookHive",
       "category": "Full Stack",
       "featured": true,
-      "image": "https://cdn.builder.io/api/v1/image/assets%2F911edf0abfc44540bba885225b62aa26%2F6aff8a4cc2a44603904ec06dfbd17734?format=webp&width=2880&height=1560",
-      "description": "BookHive is a full-stack library management system with distinct user and admin roles. It features book and PYQ management, a borrowing system, OTP-verified authentication, and separate dashboards. Built with React, Node.js, Express.js, and MongoDB.",
+      "image": "/art/bookhive.webp",
+      "description": "A digital library where students borrow books, track returns and find past exam papers.",
+      "contribution": "I led a team of four on the admin dashboards and developed the REST APIs for borrowing, returns and overdue fines.",
       "techStack": [
         "React",
-        "Redux Toolkit",
         "Node.js",
-        "Express",
         "MongoDB",
-        "JWT"
+        "Redux Toolkit",
+        "Express",
+        "JWT",
+        "REST APIs"
       ],
       "features": [
-        "Full-stack library management system",
-        "User and admin role management",
-        "Book and PYQ management",
-        "OTP-verified authentication",
-        "Separate user and admin dashboards"
+        "Students can browse past papers and check their borrowing history.",
+        "Librarians manage accounts, books and overdue loans in a separate dashboard.",
+        "Automated emails remind borrowers when books are overdue."
       ],
       "links": {
-        "live": "https://bookhive-manager.vercel.app",
-        "github": "https://github.com/yuvraj-mehta/Byteverse_NandiNinjas"
+        "github": "https://github.com/yuvraj-mehta/Byteverse_NandiNinjas",
+        "live": "https://byteverse-nandi-ninjas.vercel.app/"
       },
-      "status": "Live"
+      "status": "Hackathon project",
+      "preview": "/art/bookhive-screen.webp",
+      "problem": "Students need to know what they owe, while librarians need a reliable record of each loan, return and overdue charge.",
+      "architecture": [
+        {
+          "title": "React dashboard",
+          "detail": "A student checks loans or a librarian records a return."
+        },
+        {
+          "title": "Redux Toolkit",
+          "detail": "The dashboard requests the latest borrowing state."
+        },
+        {
+          "title": "Express API",
+          "detail": "The server checks the account and computes overdue charges."
+        },
+        {
+          "title": "MongoDB",
+          "detail": "Borrow records retain the dates and book references."
+        }
+      ],
+      "decision": "The server calculates fines from the due date. The interface can show an estimate while the same rule governs every recorded return.",
+      "limitation": "The calculator rounds a partial late hour up and adds 0.10 per hour. The example uses a sample loan and never changes a student account.",
+      "demo": "Borrow a book and estimate the return charge"
+    },
+    {
+      "id": "vasundhra",
+      "name": "Project Vasundhra",
+      "category": "Machine Learning",
+      "featured": false,
+      "description": "A search engine that matches radar and optical satellite images of the same place.",
+      "techStack": [
+        "Python",
+        "TorchGeo",
+        "FAISS",
+        "PyTorch"
+      ],
+      "features": [
+        "Separate encoders map radar and optical images into a shared, 512-dimensional space.",
+        "A FAISS index retrieves similar patches across sensors."
+      ],
+      "links": {
+        "github": "https://github.com/yuvraj-mehta/satellite-retrieval"
+      },
+      "status": "Hackathon project",
+      "image": "/art/optical.webp",
+      "contribution": "I built the retrieval dashboard, its page navigation and the controls for downloading individual matches.",
+      "problem": "A radar image and an optical image can show the same place with very different textures. Matching pixels directly misses those relationships.",
+      "architecture": [
+        {
+          "title": "Sensor input",
+          "detail": "Select a radar or optical patch."
+        },
+        {
+          "title": "Dual encoders",
+          "detail": "Sensor-specific networks extract visual features."
+        },
+        {
+          "title": "Shared space",
+          "detail": "Projection heads turn each patch into a 512-dimensional vector."
+        },
+        {
+          "title": "FAISS",
+          "detail": "The index ranks nearby vectors for inspection in the dashboard."
+        }
+      ],
+      "decision": "Separate encoders let each sensor keep its own input format. A shared representation then makes cross-sensor similarity searches possible.",
+      "limitation": "The viewer compares the two repository samples. It runs no model and provides no measured retrieval accuracy.",
+      "demo": "Compare radar and optical bands"
+    },
+    {
+      "id": "smartstock",
+      "name": "SmartStock",
+      "category": "Full Stack",
+      "featured": false,
+      "description": "An inventory dashboard for tracking orders, stock levels, transport and finances.",
+      "contribution": "I built dashboards for three user roles and connected the order, transport and finance modules through REST APIs.",
+      "techStack": [
+        "React",
+        "Redux",
+        "Node.js",
+        "MongoDB",
+        "Express",
+        "REST APIs"
+      ],
+      "features": [
+        "Staff and managers see different dashboards and audit logs.",
+        "Scheduled jobs and notifications track order updates."
+      ],
+      "links": {
+        "github": "https://github.com/yuvraj-mehta/smartStock-prototype"
+      },
+      "status": "Prototype",
+      "image": "/art/stock.svg",
+      "problem": "An item that has left the warehouse for a customer order cannot also count toward inventory available for sale.",
+      "architecture": [
+        {
+          "title": "Role dashboard",
+          "detail": "Staff and managers see actions appropriate to their work."
+        },
+        {
+          "title": "REST API",
+          "detail": "Order and transport modules communicate allocation changes."
+        },
+        {
+          "title": "Inventory",
+          "detail": "Available, allocated and damaged items have distinct counts."
+        },
+        {
+          "title": "Audit log",
+          "detail": "Managers can trace changes to the inventory record."
+        }
+      ],
+      "decision": "Tracking allocations separately makes a return explicit. A damaged return goes into its own count so future orders cannot reserve it.",
+      "limitation": "This walkthrough uses sample units. The prototype has no verified cost savings to report.",
+      "demo": "Trace stock from allocation to return"
     },
     {
       "id": "portfolio-website",
-      "name": "Portfolio Website",
-      "category": "Frontend",
+      "name": "Developer Portfolio",
+      "category": "Full Stack",
       "featured": true,
-      "image": "https://cdn.builder.io/api/v1/image/assets%2F911edf0abfc44540bba885225b62aa26%2F564561b9219a409f8cd1139440589eac?format=webp&width=2880&height=1560",
-      "description": "Personal developer portfolio showcasing projects and skills. Designed and built a responsive single-page portfolio with smooth animations and dynamic navigation. Integrated a contact form using EmailJS and added a downloadable resume feature.",
+      "description": "The site you’re browsing, with a searchable project collection and an assistant that answers questions about my work.",
       "techStack": [
         "React",
-        "Tailwind CSS",
-        "Framer Motion",
-        "Vite"
+        "TypeScript",
+        "Vite",
+        "Express",
+        "Qdrant",
+        "WebGL",
+        "Web Animations API"
       ],
       "features": [
-        "Responsive single-page portfolio",
-        "Smooth animations and dynamic navigation",
-        "Integrated contact form with EmailJS",
-        "Downloadable resume feature"
+        "A bundled profile keeps the site usable even when the API is offline.",
+        "The assistant can answer common questions from saved project and experience data.",
+        "The black hole transition moves individual controls along a shared timeline."
       ],
       "links": {
-        "live": "https://yuvrajmehta.codes",
-        "github": "https://github.com/yuvraj-mehta/My-Portfolio"
+        "github": "https://github.com/yuvraj-mehta/portfolio-new"
       },
-      "status": "Live"
+      "status": "Source available",
+      "preview": "/art/portfolio-website-screen.webp",
+      "image": "/art/portfolio-website.webp",
+      "contribution": "I built the portfolio interface and connected chat history and offline answers to the same profile data.",
+      "problem": "How can an animated portfolio stay easy to navigate while a new page loads and its controls appear at different times?",
+      "architecture": [
+        {
+          "title": "Router",
+          "detail": "Preload the requested page before starting the crossing."
+        },
+        {
+          "title": "Flight path",
+          "detail": "Calculate a shared position and clock for the black hole."
+        },
+        {
+          "title": "Web Animations",
+          "detail": "Each visible element receives a curved path based on its bounds."
+        },
+        {
+          "title": "WebGL",
+          "detail": "The accretion disk renders independently where browser support allows."
+        }
+      ],
+      "decision": "Precomputing keyframes moves geometry calculations out of the animation loop. The page can mount while the compositor follows those paths.",
+      "limitation": "Frame timing varies by hardware. Static artwork and reduced motion keep every destination accessible.",
+      "demo": "Scrub through a gravitational pull"
     },
     {
       "id": "ecoguardian",
       "name": "EcoGuardian",
       "category": "Full Stack",
       "featured": true,
-      "image": "https://cdn.builder.io/api/v1/image/assets%2F911edf0abfc44540bba885225b62aa26%2F2fbbcced95b94a128c0a7b5e14c085a0?format=webp&width=2880&height=1560",
-      "description": "An online community platform empowering individuals to collaborate on environmental projects, report cleanliness issues, access educational resources, and drive positive change for a cleaner, greener future. 🌍",
+      "description": "A community prototype for reporting local waste issues and organising neighbourhood cleanups.",
       "techStack": [
-        "HTML",
-        "CSS",
         "JavaScript",
-        "Node.js",
         "Express",
-        "MongoDB"
+        "MongoDB",
+        "HTML",
+        "CSS"
       ],
       "features": [
-        "Environmental community platform",
-        "Project collaboration features",
-        "Cleanliness issue reporting",
-        "Educational resources access"
+        "Residents can report issues and find projects near them.",
+        "Educational resources explain how to get involved."
       ],
       "links": {
-        "live": "https://yuvraj-mehta.github.io/EcoGuardian_prototype/",
         "github": "https://github.com/yuvraj-mehta/EcoGuardian_prototype"
       },
-      "status": "Live"
+      "status": "Prototype",
+      "preview": "/art/ecoguardian-screen.webp",
+      "image": "/art/ecoguardian.webp",
+      "contribution": "I helped set up the project repository and documented the prototype, including its demonstration and setup links.",
+      "problem": "A resident who spots dumped waste needs a way to identify a local issue and find a community effort to help.",
+      "architecture": [
+        {
+          "title": "Report",
+          "detail": "The prototype collects a description of a local issue."
+        },
+        {
+          "title": "Project directory",
+          "detail": "Residents explore nearby cleanup initiatives."
+        },
+        {
+          "title": "Community",
+          "detail": "A participant can choose an initiative and learn how to help."
+        }
+      ],
+      "decision": "Separate reporting from joining a project. Someone who cannot volunteer can still contribute useful information about an issue.",
+      "limitation": "This local walkthrough illustrates the proposed community workflow. It never files a public report.",
+      "demo": "Follow a report into a cleanup"
     },
     {
       "id": "stickify",
       "name": "Stickify",
       "category": "Frontend",
       "featured": false,
-      "image": "https://cdn.builder.io/api/v1/image/assets%2F911edf0abfc44540bba885225b62aa26%2F66d04f4d2b8f4683a586836a1645fcd0?format=webp&width=2880&height=1560",
-      "description": "This is a simple notes application built with React and Vite. It allows users to create, update, delete, and manage notes with different colors. The application uses Appwrite as the backend service for managing notes.",
+      "description": "A colour-coded notes app for capturing ideas and keeping related notes together.",
       "techStack": [
         "React",
-        "Vite",
+        "Appwrite",
         "Tailwind CSS",
-        "Appwrite"
+        "Vite"
       ],
       "features": [
-        "Simple notes application",
-        "Create, update, delete notes",
-        "Color-coded note organization",
-        "Appwrite backend integration"
+        "Create, edit and delete notes.",
+        "Choose a colour for each note and save changes in Appwrite."
       ],
       "links": {
-        "live": "https://stickify-git-master-yuvraj-mehtas-projects.vercel.app/",
-        "github": "https://github.com/yuvraj-mehta/Stickify"
+        "live": "https://stickify-git-master-yuvraj-mehtas-projects.vercel.app/"
       },
-      "status": "Live"
+      "status": "Demo",
+      "preview": "/art/stickify-screen.webp",
+      "image": "/art/stickify-screen.webp",
+      "problem": "A growing collection of short notes becomes hard to scan when every item looks the same.",
+      "architecture": [
+        {
+          "title": "Editor",
+          "detail": "Capture a short piece of text and assign a color."
+        },
+        {
+          "title": "React",
+          "detail": "The note list displays content and color together."
+        },
+        {
+          "title": "Appwrite",
+          "detail": "The original application uses a hosted backend for notes."
+        }
+      ],
+      "decision": "Putting color on the note itself makes grouping visible without opening a separate organizer. The example also names each color in text.",
+      "limitation": "The demo uses temporary browser state. It never writes to a personal account.",
+      "demo": "Make and organize a few notes"
     }
   ],
   "skills": {
@@ -415,13 +678,18 @@
     ],
     "backend": [
       "Node.js",
-      "RESTful APIs",
-      "Express.js"
+      "Express",
+      "REST APIs",
+      "Socket.IO",
+      "WebRTC",
+      "AWS Lambda",
+      "API Gateway"
     ],
     "database": [
       "MongoDB",
       "SQL",
-      "Database Design"
+      "DynamoDB",
+      "Database design"
     ],
     "languages": [
       "JavaScript",
@@ -431,15 +699,18 @@
       "Python"
     ],
     "tools": [
-      "Git & GitHub",
+      "Git",
+      "GitHub",
+      "Docker",
+      "Postman",
+      "Vite",
       "VS Code",
-      "Webpack",
-      "Docker"
+      "Webpack"
     ]
   },
   "currentFocus": {
-    "learning": "Advanced React Patterns & System Design",
-    "building": "Building Full-Stack Projects with Next.js",
-    "lookingFor": "Internships & Full-time Opportunities"
+    "learning": "System design and advanced React patterns",
+    "building": "Real-time web apps and cloud services",
+    "lookingFor": "Internships and full-time software engineering roles"
   }
 }

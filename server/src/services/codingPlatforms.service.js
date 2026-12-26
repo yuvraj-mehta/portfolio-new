@@ -124,6 +124,9 @@ export async function fetchLeetCode(handle) {
       statsMap[sub.difficulty] = sub.count;
     });
 
+    if (!Number.isInteger(statsMap.All)) {
+      throw new AppError("LeetCode solved count unavailable", 502, "LEETCODE_PARSE_ERROR");
+    }
     const rating = Math.round(contest.rating || 0);
 
     return {
@@ -132,7 +135,7 @@ export async function fetchLeetCode(handle) {
         name: profile.realName || handle,
         rating,
         maxRating: rating,
-        rank: contest.badge?.name || (rating >= 1800 ? "Knight" : rating >= 2000 ? "Guardian" : "User"),
+        rank: contest.badge?.name || "",
         globalRanking: profile.ranking || 0,
         avatar: profile.userAvatar || "",
         country: profile.countryName || "",
@@ -203,13 +206,11 @@ export async function fetchCodeforces(handle) {
       }
     }
 
-    let statusData = [];
-    if (statusRes.ok) {
-      const sData = await statusRes.json();
-      if (sData.status === "OK") {
-        statusData = sData.result || [];
-      }
+    const status = statusRes.ok ? await statusRes.json() : null;
+    if (status?.status !== "OK" || !Array.isArray(status.result)) {
+      throw new AppError("Codeforces submissions unavailable", 502, "CF_STATUS_ERROR");
     }
+    const statusData = status.result;
 
     // Process unique solved problems
     const solvedMap = new Map();
@@ -263,6 +264,8 @@ export async function fetchCodeforces(handle) {
       contests: {
         rating: info.rating || 0,
         attendedCount: ratingData.length,
+        history: ratingData.filter(r => Number.isFinite(r.newRating) && Number.isFinite(r.ratingUpdateTimeSeconds))
+          .map(r => ({ rating: r.newRating, time: r.ratingUpdateTimeSeconds, name: r.contestName || "Contest" })),
         bestRank,
         globalRanking: 0
       },
@@ -311,7 +314,7 @@ export async function fetchCodeChef(handle) {
     const starMatch = html.match(/class=['"]rating['"]\s*style=[^>]*>(\d)&#9733;<\/span>/i);
     const divMatch = html.match(/<div>\((Div [^)]+)\)<\/div>/i);
     const nameMatch = html.match(/<h1 class="h2-style">([^<]+)<\/h1>/i);
-    const solvedMatch = html.match(/Total Problems Solved:\s*(\d+)/i);
+    const solvedMatch = html.match(/Total Problems Solved:\s*(\d[\d,]*)/i);
     const contestsMatch = html.match(/<h3>Contests\s*\((\d+)\)\s*<\/h3>/i);
 
     const rating = ratingMatch ? parseInt(ratingMatch[1], 10) : 0;
@@ -321,14 +324,11 @@ export async function fetchCodeChef(handle) {
     const stars = starMatch ? `${starMatch[1]}★` : "";
     const division = divMatch ? divMatch[1] : "";
     const name = nameMatch ? nameMatch[1].trim() : handle;
-    const totalSolved = solvedMatch ? parseInt(solvedMatch[1], 10) : 0;
+    if (!solvedMatch) {
+      throw new AppError("CodeChef solved count unavailable", 502, "CODECHEF_PARSE_ERROR");
+    }
+    const totalSolved = Number(solvedMatch[1].replaceAll(",", ""));
     const attendedCount = contestsMatch ? parseInt(contestsMatch[1], 10) : 0;
-
-    // Approximate difficulty breakdown
-    const easy = Math.round(totalSolved * 0.5);
-    const medium = Math.round(totalSolved * 0.3);
-    const hard = Math.round(totalSolved * 0.05);
-    const basic = totalSolved - (easy + medium + hard);
 
     return {
       handle,
@@ -342,13 +342,7 @@ export async function fetchCodeChef(handle) {
         country,
         organization: ""
       },
-      problemsSolved: {
-        total: totalSolved,
-        easy,
-        medium,
-        hard,
-        basic
-      },
+      problemsSolved: { total: totalSolved },
       contests: {
         rating,
         attendedCount,
@@ -392,20 +386,18 @@ export async function fetchGFG(handle) {
     const html = await response.text();
     const cleanHtml = html.replace(/\\"/g, '"');
 
-    // Parse hydration data
-    const match = cleanHtml.match(/"userData"\s*:\s*\{\s*"message"\s*:\s*"[^"]+"\s*,\s*"data"\s*:\s*({.+?})\s*,\s*"error"\s*:\s*(?:null|"[^"]*")\s*\}/);
+    // Next.js may reference the profile by its sibling prop instead of inlining it.
+    const match = cleanHtml.match(/"articleCount"\s*:\s*({[^{}]*"total_problems_solved"[^{}]*})\s*,\s*"userData"/)
+      ?? cleanHtml.match(/"userData"\s*:\s*\{\s*"message"\s*:\s*"[^"]+"\s*,\s*"data"\s*:\s*({.+?})\s*,\s*"error"\s*:\s*(?:null|"[^"]*")\s*\}/);
     if (!match) {
       throw new AppError("Failed to extract GeeksforGeeks hydration payload", 500, "GFG_PARSE_ERROR");
     }
 
     const userData = JSON.parse(match[1]);
-    const totalProblems = userData.total_problems_solved || 0;
-
-    // Approximate difficulty breakdown
-    const easy = Math.round(totalProblems * 0.5);
-    const medium = Math.round(totalProblems * 0.3);
-    const hard = Math.round(totalProblems * 0.05);
-    const basic = totalProblems - (easy + medium + hard);
+    if (!/^\d+$/.test(userData.total_problems_solved)) {
+      throw new AppError("GeeksforGeeks solved count unavailable", 502, "GFG_PARSE_ERROR");
+    }
+    const totalProblems = Number(userData.total_problems_solved);
 
     return {
       handle,
@@ -425,13 +417,7 @@ export async function fetchGFG(handle) {
         maxStreak: userData.pod_solved_longest_streak || 0,
         yearlySubmissions: userData.pod_correct_submissions_count || 0
       },
-      problemsSolved: {
-        total: totalProblems,
-        easy,
-        medium,
-        hard,
-        basic
-      },
+      problemsSolved: { total: totalProblems },
       contests: {
         rating: userData.score || 0
       },

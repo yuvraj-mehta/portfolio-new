@@ -1,12 +1,8 @@
 /**
  * build-portfolio-knowledge.ts
  *
- * Reads the canonical portfolio.json from the server data directory and:
- *  1. Copies it to portfolioKnowledge.generated.json in the client root.
- *  2. Optionally POSTs it to the portfolio server (for production sync).
- *
- * The server's portfolio.json is now the single source of truth (Phase 8).
- * The individual src/data/*.ts files have been removed.
+ * Rebuild the client snapshot from the server's canonical portfolio.json.
+ * This is a local build step. Deployment is handled separately.
  */
 
 import fs from "node:fs";
@@ -38,40 +34,3 @@ const outputPath = path.join(clientRoot, "portfolioKnowledge.generated.json");
 fs.writeFileSync(outputPath, JSON.stringify(ragPayload, null, 2));
 console.log(`✅ RAG payload written to ${outputPath}`);
 console.log(`   Version: ${ragPayload.meta?.version ?? "unknown"}`);
-
-// Optionally sync to the portfolio server API
-const PORTFOLIO_SERVER_URL =
-  process.env.PORTFOLIO_SERVER_URL ||
-  "https://portfolio-new-0m64.onrender.com/api/portfolio/update";
-
-async function sendToServer() {
-  try {
-    const response = await fetch(PORTFOLIO_SERVER_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(ragPayload),
-    });
-
-    if (response.ok) {
-      const result = await response.json();
-      console.log(
-        `✅ Portfolio data successfully synced to server (version: ${ragPayload.meta?.version})`
-      );
-      console.log(`   Response:`, result);
-    } else {
-      console.warn(
-        `⚠ Server returned status ${response.status}: ${response.statusText}`
-      );
-    }
-  } catch (error) {
-    console.warn(`⚠ Could not sync to server (this is OK during local dev):`);
-    console.warn(
-      `  ${error instanceof Error ? error.message : String(error)}`
-    );
-    console.warn(`  Server URL: ${PORTFOLIO_SERVER_URL}`);
-  }
-}
-
-await sendToServer();

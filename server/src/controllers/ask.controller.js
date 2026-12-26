@@ -1,5 +1,5 @@
 import { catchAsyncErrors } from "../middlewares/index.js";
-import { askPortfolio } from "../services/rag/index.js";
+import { AI_CONFIG_ERROR } from "../config/envConfig.js";
 import { AppError } from "../utils/AppError.js";
 
 const QUERY_CONFIG = {
@@ -18,9 +18,24 @@ const QUERY_CONFIG = {
  * @returns {Promise<void>} Resolves when response is sent.
  */
 export const askQuestion = catchAsyncErrors(async (req, res) => {
-  const { query, history } = req.body;
+  if (process.env.ENABLE_HOSTED_CHAT !== "true" || AI_CONFIG_ERROR) {
+    return res.status(503).json({
+      success: false,
+      error: {
+        code: "CHAT_UNAVAILABLE",
+        title: "Portfolio chat is unavailable",
+        description: "Chat is not configured. Please use the contact page to reach Yuvraj.",
+      },
+    });
+  }
 
-  if (!query) {
+  const { query, history = [] } = req.body ?? {};
+  if (!Array.isArray(history) || history.length > 5 || history.some(m =>
+    !["user","assistant"].includes(m?.role) || typeof m.content !== "string" || m.content.length > 5000)) {
+    throw new AppError("Invalid chat history.", 400, "INVALID_HISTORY");
+  }
+
+  if (typeof query !== "string" || !query) {
     throw new AppError(
       "Please provide a question or query.",
       400,
@@ -61,7 +76,10 @@ export const askQuestion = catchAsyncErrors(async (req, res) => {
     );
   }
 
+  // Load the provider and vector database clients only when chat is configured.
+  const { askPortfolio } = await import("../services/rag/ask.service.js");
   const answer = await askPortfolio(trimmedQuery, history);
+  if (!answer) throw new AppError("No portfolio evidence found.", 503, "NO_CONTEXT");
   res.json({ success: true, answer });
 });
 

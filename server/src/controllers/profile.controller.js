@@ -1,6 +1,5 @@
 import { catchAsyncErrors } from "../middlewares/index.js";
 import FileStorageService from "../services/fileStorage.service.js";
-import { runRagPipeline } from "../services/rag/index.js";
 
 /**
  * Express controller handler to initialize or update the portfolio profile.

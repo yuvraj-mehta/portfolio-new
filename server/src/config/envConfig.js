@@ -14,13 +14,9 @@ const defaultChatModel = GENAI_PROVIDER === "gemini" ? "gemini-2.5-flash" : "gpt
 export const EMBEDDING_MODEL = process.env.EMBEDDING_MODEL || defaultEmbeddingModel;
 export const CHAT_MODEL = process.env.CHAT_MODEL || defaultChatModel;
 
-// Standard Qdrant configs (always required)
+// Qdrant and provider credentials are only needed for chat and ingestion.
 export const QDRANT_URL = process.env.QDRANT_URL;
 export const QDRANT_API_KEY = process.env.QDRANT_API_KEY;
-
-if (!QDRANT_URL || !QDRANT_API_KEY) {
-  throw new Error(`CRITICAL STARTUP ERROR: Missing required environment variable: QDRANT_URL or QDRANT_API_KEY`);
-}
 
 // Conditional API key checks based on provider
 export const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
@@ -31,14 +27,19 @@ export const GEMINI_API_KEYS = process.env.GEMINI_API_KEYS
   ? [process.env.GEMINI_API_KEY]
   : [];
 
-if (GENAI_PROVIDER === "openai" && !OPENAI_API_KEY) {
-  throw new Error(`CRITICAL STARTUP ERROR: Missing required environment variable: OPENAI_API_KEY for provider 'openai'`);
+function getAiConfigError() {
+  if (!QDRANT_URL || !QDRANT_API_KEY) return "Set QDRANT_URL and QDRANT_API_KEY.";
+  if (GENAI_PROVIDER === "openai") {
+    return OPENAI_API_KEY ? null : "Set OPENAI_API_KEY.";
+  }
+  if (GENAI_PROVIDER === "gemini") {
+    return GEMINI_API_KEYS.length ? null : "Set GEMINI_API_KEYS or GEMINI_API_KEY.";
+  }
+  return "Set GENAI_PROVIDER to openai or gemini.";
 }
 
-if (GENAI_PROVIDER === "gemini" && GEMINI_API_KEYS.length === 0) {
-  throw new Error(`CRITICAL STARTUP ERROR: Missing required environment variable: GEMINI_API_KEYS or GEMINI_API_KEY for provider 'gemini'`);
-}
+export const AI_CONFIG_ERROR = getAiConfigError();
 
 export const ALLOWED_ORIGINS = process.env.ALLOWED_ORIGINS
   ? process.env.ALLOWED_ORIGINS.split(",").map(s => s.trim())
-  : ["http://localhost:5173", "http://localhost:3000"];
+  : ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:3000"];

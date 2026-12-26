@@ -26,3 +26,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Playwright
+test-results/
+playwright-report/
+
+# Keep the procedural sources beside their generated portfolio artwork.
+!/scripts/
+/scripts/*
+!/scripts/render-space.mjs
+!/scripts/profile-flight.mjs
+!/scripts/metadata.ts
+!/scripts/check-portfolio.mjs

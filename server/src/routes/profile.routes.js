@@ -6,7 +6,7 @@ const router = Router();
 
 /**
  * POST /api/profile/init
- * Initialize or update the portfolio profile and re-index RAG
+ * Save a validated profile submission separately from the published portfolio.
  */
 router.post("/profile/init", validateSchema, initProfile);
 

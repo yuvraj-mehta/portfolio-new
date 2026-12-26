@@ -13,10 +13,12 @@ RUN npm ci
 # Copy source code
 COPY . .
 
-# Build the portfolio knowledge base
-RUN npm run build:knowledge
-
-# Build the application
+# The client-only Docker context includes the tracked portfolio snapshot.
+# Regenerate it in the full checkout with npm run build:knowledge after edits.
+ARG VITE_HOSTED_CHAT
+ARG VITE_SITE_URL
+ARG VITE_API_BASE_URL
+ARG VITE_CODING_API_BASE_URL
 RUN npm run build
 
 # Production stage

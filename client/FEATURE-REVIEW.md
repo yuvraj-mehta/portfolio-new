@@ -1,0 +1,25 @@
+# Portfolio feature review
+
+The comparison uses [the original main branch at d92d5f1](https://github.com/yuvraj-mehta/portfolio-new/tree/d92d5f1/client/src) and its bundled profile. The redesign retains all nine destinations, the /overview alias, and the missing-page route. The recruiter overview and eight project studies bring the sitemap to 18 URLs. The earlier Gatherly name resolves to SyncSpace in search, chat and on the old project path.
+
+| Area | What the comparison found | Current behavior |
+| --- | --- | --- |
+| Navigation and themes | The first redesign put four destinations under More and simplified theme selection. | All nine links are visible on desktop and tablet. The mobile menu lists every page. Seven themes have previews, descriptions and a saved selection. |
+| Hero | The portrait, scrolling stack, availability details, résumé shortcut and stat links were missing. | The space scene responds to the pointer. A static render is available with reduced motion or without WebGL. The introduction links to work and contact. The header offers the résumé. A small portrait links to About. |
+| Overview | The homepage lost timeline entries, coding figures, current interests, previous education and the award summary. | The homepage shows a short introduction, featured projects and the three latest roles. Detailed academic records, skills, interests and coding activity live on their own pages. |
+| Projects | The featured carousel and original screenshots disappeared. Status and direct actions were missing from some entries. | Five featured projects support swipe, buttons and keyboard navigation. The collection has eight projects and keeps its filter and search in the URL. Original screenshots appear in project details. The earlier portfolio preview is labeled separately from the current source. |
+| About | Interests, personal background, coding achievements and shortcuts were missing. | About includes the portrait, background, current learning, social links, school details, interests and awards. Coding shows the statistics. |
+| Experience and education | The redesign lost expandable milestones, role types, highlights, course and activity details. | Both timelines support individual disclosure, expanding all entries and direct links. The newest entry starts open unless a link selects a different one. Technical Member and Class Representative appear in the timeline as roles. |
+| Skills | Group navigation and proficiency indicators disappeared. | The first view shows six core skills. All skills, category filters and search open the full collection with links to relevant projects. Related projects highlight the tools that match the selected skills. |
+| Coding | Platform details and contest context were reduced to totals. | Animated totals respect reduced motion. Expandable profile details include joining dates from the original site, saved ratings and ranks, plus available difficulty, contest, streak and update data. Live and saved figures are labeled. |
+| GitHub | Repository descriptions, stars, forks, last check time and the full repository link were missing. | The activity panel on Coding includes these fields, refresh, expandable lists, commit links and saved repository links during outages. |
+| Chat | The dedicated page lost the editable prompt list, new conversation action and some limit feedback. | Five original prompts fill an editable draft. The page and floating panel share history. On phones a topic picker offers all five drafts. The composer shows character limits and keyboard help while typing. Rate limits show retry details when provided. |
+| Contact and footer | Profile shortcuts, preferred contact guidance, site links and the update date had disappeared. | Contact includes validation, work preferences and expandable shortcuts. The compact footer offers direct email, GitHub, LinkedIn and a link back to the top. |
+
+## Data and link decisions
+
+- The original contact handler waited two seconds, logged the form and displayed success. It had no delivery service. The current form sends via FormSubmit by default and retains the optional Formspree integration. Visitors can still open a draft in their email app if delivery is unconfirmed.
+- The original visitor total was a constant. The footer has no tracking. The former relative activity dates and example streaks also had no live source.
+- BookHive links to the working Byteverse deployment. The portfolio links to its current GitHub repository. Stickify retains its app link, with no unverified source link or personal contribution claim. The old domain and unrelated EcoGuardian redirect are excluded.
+- The four original project screenshots are served locally as WebP images. When an image is unavailable, the card keeps its title, description and actions. The new artwork and résumé are served locally.
+- The current profile keeps the updated dates, grades, roles and team contributions. The saved LeetCode difficulty breakdown comes from the original coding page. Skills and platform membership dates are self-reported.

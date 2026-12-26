@@ -1,0 +1,32 @@
+name: Portfolio release checks
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            server/package-lock.json
+      - run: npm --prefix client ci
+      - run: npm --prefix server ci
+      - run: npm --prefix server test
+      - run: npm --prefix client run typecheck
+      - run: npm --prefix client run lint
+      - run: npm --prefix client run build
+      - run: npm --prefix client run check:release
+      - run: npm --prefix client audit --omit=dev --audit-level=high
+      - run: npm --prefix server audit --omit=dev --audit-level=high
+      - run: npx playwright install --with-deps chromium
+        working-directory: client
+      - run: npm --prefix client run test:e2e

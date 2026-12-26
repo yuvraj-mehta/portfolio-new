@@ -1,0 +1,169 @@
+#root { isolation: isolate; overflow-x: clip; }
+.page-content { isolation: isolate; overflow: clip; flex: 1; display: flex; flex-direction: column; }
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.sky canvas { position: absolute; inset: -50px; width: calc(100% + 100px); height: calc(100% + 100px); }
+.sky canvas:first-child { opacity: .72; }
+.sky canvas:nth-child(2) {
+  opacity: .62;
+  mask-image: linear-gradient(to bottom, black 14%, #0006 37%, #0005 78%, #0009);
+}
+.terrain {
+  position: absolute; bottom: -32px; right: -32px;
+  width: max(100% + 64px, 820px); aspect-ratio: 4;
+  background: url("/art/terrain.webp") center / contain no-repeat;
+  opacity: .32;
+  mask-image: linear-gradient(100deg, transparent 24%, #0009 52%, black 87%);
+}
+@media (max-width: 740px) {
+  .terrain { opacity: .21; right: -120px; background-image:url("/art/terrain-mobile.webp"); }
+  .sky canvas:first-child { opacity: .54; }
+}
+@media (max-height: 600px) {
+  .terrain { opacity: .13; }
+}
+.search-box { background: color-mix(in srgb, var(--page) 88%, transparent); }
+[data-theme="daylight"] .sky { filter: invert(1); opacity: .43; }
+
+/* Keep the scene in a separate column, beyond the heading's hit targets. */
+.panorama {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  pointer-events: none;
+}
+.panorama .planet {
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(112%, 475px);
+  aspect-ratio: 3;
+}
+.page-title {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  min-height: clamp(68px,7vw,96px);
+  margin-bottom: clamp(24px,2.6vw,34px);
+}
+.page:has(> .page-title) { padding-top: clamp(26px,2.75vw,40px); }
+.page-title .text-link { justify-self: start; }
+.about-intro .page-title, .contact .page-title {
+  grid-template-columns: auto minmax(0,1fr);
+  min-height: 72px;
+  margin-bottom: 0;
+}
+:is(.about-intro, .contact) .panorama .planet { width: min(100% + 32px, 310px); }
+.chat-page .chat-toolbar { min-height: 92px; }
+.chat-page .panorama .planet { width: min(110%,285px); }
+.empty > .panorama { height: 165px; }
+@media(max-width: 980px) {
+  .page-title { gap: 10px; min-height: 74px; }
+  .page-title h1 { font-size: clamp(1.85rem,4.2vw,2.5rem); }
+  .chat-page .chat-toolbar { min-height: 72px; }
+  .chat-page .panorama .planet { width: min(110%,198px); }
+}
+@media(max-width: 740px) {
+  .page-title { grid-template-columns: auto minmax(0,1fr); row-gap: 0; margin-bottom: 18px; min-height: 0; }
+  .page-title h1 { font-size: clamp(1.55rem,6.6vw,2.15rem); }
+  .page-title .panorama { grid-column: 2; grid-row: 1 / span 2; }
+  .page-title .text-link { grid-column: 1; font-size: .88rem; }
+  .page-title .panorama .planet { width: min(100% + 30px,265px); }
+  .about-intro .page-title, .contact .page-title { min-height: 50px; }
+  .chat-page .chat-toolbar { padding-inline: 12px; min-height: 60px; }
+  .chat-page .panorama .planet { width: min(115%,150px); }
+}
+
+.planet { position: absolute; inset: 0; }
+.planet canvas { width: 100%; height: 100%; }
+.planet canvas[hidden] { display: none; }
+.planet:not(:has(canvas:not([hidden]))) { background: var(--still) center / contain no-repeat; }
+
+@media(max-width:740px) {
+  .planet[data-scene="planet"]:not(:has(canvas:not([hidden]))) { background-image:url("/art/planet-mobile.webp"); }
+}
+
+/* Keep the large masked orbit and glow ready to move as a single texture. */
+@media (prefers-reduced-motion: no-preference) {
+  .planet-scene { will-change: transform; }
+}
+
+/* On high-density phones these masked layers otherwise rasterize again
+   as the planet and carousel stretch across the screen. */
+@media (max-width: 740px) and (prefers-reduced-motion: no-preference) {
+  .planet-scene::before, .orbits, .gallery .project-cover img { will-change: transform; }
+}
+
+/* A card must be able to leave its carousel as it falls toward the disk. */
+.page-content[data-pulling] :is(a,button,article) { transition: none; }
+.page-content[data-pulling] .gallery-viewport { clip-path: inset(-100vh 0); }
+
+/* Settle a deep link before selecting the destination's visible elements. */
+html:has(.wormhole:not([hidden])) { scroll-behavior: auto; }
+
+.page-content[aria-hidden="true"] {
+  opacity: 0;
+  position: fixed;
+  left: 0;
+  width: 100%;
+  min-height: calc(100svh - var(--header));
+  pointer-events: none;
+}
+.page-content[aria-hidden="true"] > main { flex: 1; }
+#root:has(.wormhole:not([hidden])) .page-content:not([data-pulling]) { opacity: 0; }
+
+.wormhole {
+  position: fixed;
+  z-index: 40;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  width: min(210vw, calc(210vh - 2.1 * var(--header)));
+  aspect-ratio: 2;
+  translate: 0;
+  will-change: transform;
+}
+.wormhole > canvas { display: block; width: 100%; height: 100%; }
+.wormhole:not([hidden], [data-ready]) {
+  background: url("/art/wormhole.webp") center / contain no-repeat,
+    radial-gradient(circle closest-side, black 30%, #d45b23 34%, #591505 36%, transparent 46%);
+}
+@media (min-width: 1000px) {
+  #root:has(.wormhole:not([hidden])) .chat-launcher { opacity: 0; pointer-events: none; }
+  .site-header .chat-launcher { transition: opacity .17s, transform .16s; }
+}
+.wormhole[hidden] { display: block; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .wormhole, .wormhole[hidden] { display: none; }
+  /* Override inline parallax immediately, even if a camera frame is pending. */
+  .sky canvas { transform: translate3d(0, 0, 0) !important; }
+  .sky .terrain { transform: translate3d(0, 18px, 0) !important; }
+}
+
+.trajectory { position:absolute; inset:50% auto auto 50%; translate:-50% -50%; width:min(112%,475px); color:var(--brand); opacity:.75; overflow:visible }
+.solar-trigger { position:absolute; right:22%; top:12%; width:44px; height:44px; display:grid; place-items:center; color:var(--brand); border-radius:50%; background:var(--page); border:1px solid var(--line); }
+.solar-trigger:hover { border-color:currentColor; box-shadow:0 0 22px #fcc88733; }
+.solar-overlay { position:fixed; inset:0; background:#000b; z-index:201; }
+.solar { position:fixed; left:50%; top:50%; translate:-50% -50%; z-index:202; width:min(92%,460px); max-height:92dvh; overflow:auto; padding:24px 14px; text-align:center; background:var(--page); border:1px solid var(--line); border-radius:24px; }
+.solar .icon-action {position:absolute;right:6px;top:8px}
+.solar p {color:var(--muted-text);font-size:.92rem}
+.solar-model {width:min(42vw,22dvh,180px);aspect-ratio:1;border-radius:50%;margin:36px auto;position:relative;
+  background:radial-gradient(circle at 20% 25%, #fff4,transparent 32%, #0009 60%,#000 77%), repeating-linear-gradient(0deg, transparent, #0002 7%,transparent 8%),var(--surface);
+  box-shadow:-6px -4px 34px color-mix(in srgb,var(--surface) 22%,transparent); transform:rotate(-16deg);}
+.solar-model[data-world="Saturn"]::after { content:""; position:absolute;inset:30% -40%;border:solid #efd8b4aa 10px;border-top-color:transparent;outline:1px solid #efd8b455;border-radius:50%; }
+.solar-strip {display:flex;max-width:380px;margin:15px auto 0}
+.solar-strip button {flex:1;display:grid;place-items:center;min-height:44px;border-radius:12px}
+.solar-strip button:is(:hover,[aria-pressed=true]){background:var(--surface);box-shadow:inset 0 0 0 1px var(--brand)}
+.solar-strip i{width:17px;aspect-ratio:1;border-radius:50%;box-shadow:inset -4px -3px 6px #0008}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-motion="cinematic"] .sky::after {content:"";position:absolute;top:8%;left:76%;width:126px;height:1px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:meteor 29s linear infinite;}
+}
+@keyframes meteor {
+  84% {transform:rotate(-30deg);opacity:0}
+  85% {opacity:.65}
+  87%,100% {transform:rotate(-30deg) translateX(-46vw);opacity:0}
+}
+html[data-motion="reduced"] {scroll-behavior:auto}
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {animation:none!important;transition:none!important}
+.contact-form [type="hidden"] {display:none}
+.theme-menu {max-height:var(--radix-dropdown-menu-content-available-height);overflow:auto}
+.theme-menu [role=separator] {height:1px;background:var(--line);margin:6px}
+.theme-menu [role=separator]+div {padding:7px 12px;font:500 .78rem/1.5 var(--mono);color:var(--muted-text)}
+.theme-menu [role=menuitem] svg {margin-left:auto}

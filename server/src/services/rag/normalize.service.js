@@ -7,7 +7,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 /* ---------- Paths ---------- */
-const INPUT_FILE = path.join(__dirname, "../../data/portfolio.latest.json");
+// Use the same checked-in source as GET /api/portfolio and the client snapshot.
+// Profile uploads are separate from the content approved for indexing.
+const INPUT_FILE = path.join(__dirname, "../../data/portfolio.json");
 const OUTPUT_FILE = path.join(__dirname, "../../data/normalized.json");
 
 /* ---------- Utilities ---------- */
@@ -68,28 +70,20 @@ function cleanText(s) {
     .trim();
 }
 
-/* ---------- Grammar Guard ---------- */
-/**
- * Normalizes grammar constraints to ensure text starts in a clean first-person statement,
- * correcting common casing issues and initial patterns.
- *
- * @param {string} text - The input text block.
- * @returns {string} Grammar-corrected text block.
- */
-function toFirstPerson(text) {
-  return cleanText(text)
-    .replace(/^i\s+/i, "I ")
-    .replace(/^i\s+am\s+/i, "I am ")
-    .replace(/^i\s+as\s+/i, "As a ")
-    .replace(/^i\s+when/i, "When")
-    .replace(/^as a/i, "As a")
-    .replace(/^when i/i, "When I")
-    .replace(/^\w/, c => c.toUpperCase());
+const list = new Intl.ListFormat("en");
+
+// Preserve the subject and any existing terminal punctuation in authored prose.
+function sentences(...facts) {
+  return facts
+    .map(cleanText)
+    .filter(Boolean)
+    .map(fact => /[.!?]$/.test(fact) ? fact : `${fact}.`)
+    .join(" ");
 }
 
 /**
  * Pushes a new structured chunk into the accumulation list, completing fields
- * like unique ID, tag array, first-person grammar check, and defaults.
+ * like unique ID, tag array, cleaned text, and defaults.
  *
  * @param {Array<Object>} arr - The destination chunks array.
  * @param {Object} chunk - The target chunk payload.
@@ -104,13 +98,15 @@ function toFirstPerson(text) {
  * @returns {void}
  */
 function pushChunk(arr, chunk) {
+  const text = cleanText(chunk.text);
+  if (!text) return;
   arr.push({
     id: chunk.id || mkId(chunk.chunkType, chunk.title),
     chunkType: chunk.chunkType,
     source: chunk.source,
     title: chunk.title,
     tags: chunk.tags || [],
-    text: toFirstPerson(chunk.text),
+    text,
     meta: chunk.meta || {},
     shouldEmbed: chunk.shouldEmbed !== false
   });
@@ -138,22 +134,27 @@ export function normalizePortfolio() {
       source: "meta",
       title: `Profile metadata for ${name}`,
       tags: ["meta"],
-      text: `This profile belongs to ${profile.meta.owner || name} and is currently at version ${profile.meta.version}.`,
+      text: sentences(
+        `This profile belongs to ${profile.meta.owner || name}`,
+        profile.meta.version && `The profile version is ${profile.meta.version}`
+      ),
       shouldEmbed: false
     });
   }
 
   /* ---------- Meta Audit ---------- */
-  if (profile._savedAt || profile.meta?.owner) {
+  const timestamp = profile._savedAt || profile.meta?.generatedAt;
+  if (timestamp) {
     pushChunk(chunks, {
       chunkType: "metaAudit",
       source: "meta",
       title: `${name} — Profile Audit`,
       tags: ["meta", "audit"],
-      text: `This profile is owned by ${profile.meta?.owner || name} and was last saved at ${profile._savedAt}.`,
+      text: `The profile for ${profile.meta?.owner || name} was ${profile._savedAt ? "saved" : "generated"} at ${timestamp}.`,
       meta: {
-        owner: profile.meta?.owner,
-        savedAt: profile._savedAt
+        owner: profile.meta?.owner || name,
+        savedAt: profile._savedAt,
+        generatedAt: profile.meta?.generatedAt
       },
       shouldEmbed: false
     });
@@ -165,21 +166,33 @@ export function normalizePortfolio() {
     source: "personalInfo",
     title: `${name} — Overview`,
     tags: ["identity"],
-    text: `I am ${name}, a ${p.title}. I am a B.Tech Computer Science student at ${p.university} and currently based in ${p.currentLocation || p.location}.`
+    text: sentences(
+      `I am ${name}${p.title ? `, a ${p.title}` : ""}`,
+      p.course && p.university && `I study ${p.course} at ${p.university}`,
+      (p.currentLocation || p.location) && `I am based in ${p.currentLocation || p.location}`
+    )
   });
 
   /* ---------- Contact & Availability ---------- */
+  const availability = profile.careerPreferences?.availability || p.availability;
+  const workModes = profile.careerPreferences?.workModePreferences;
   pushChunk(chunks, {
     chunkType: "contact",
     source: "personalInfo",
     title: `${name} — Contact & Availability`,
     tags: ["contact", "availability"],
-    text: `I can be contacted via email at ${p.email} and phone at ${p.phone}. I am currently ${profile.careerPreferences?.availability} and prefer ${profile.careerPreferences?.workModePreferences?.join(", ")} work modes. I operate in the ${p.timezone} timezone.`,
+    text: sentences(
+      `You can email me at ${p.email}`,
+      p.phone && `My phone number is ${p.phone}`,
+      availability && `I am ${availability.toLowerCase()}`,
+      workModes?.length && `I am open to ${list.format(workModes).toLowerCase()} work`,
+      p.timezone && `My time zone is ${p.timezone}`
+    ),
     meta: {
       email: p.email,
       phone: p.phone,
-      availability: profile.careerPreferences?.availability,
-      workModes: profile.careerPreferences?.workModePreferences,
+      availability,
+      workModes,
       timezone: p.timezone,
       location: p.location,
       currentLocation: p.currentLocation
@@ -222,7 +235,11 @@ export function normalizePortfolio() {
       source: "careerPreferences",
       title: `${name} — Career Preferences`,
       tags: ["career"],
-      text: `I am seeking ${cp.jobTypes?.join(" and ")} roles such as ${cp.targetRoles?.join(", ")} in domains including ${cp.preferredDomains?.join(", ")}.`
+      text: sentences(
+        cp.jobTypes?.length && `I am looking for ${list.format(cp.jobTypes).toLowerCase()} roles`,
+        cp.targetRoles?.length && `My target roles include ${list.format(cp.targetRoles)}`,
+        cp.preferredDomains?.length && `I am interested in ${list.format(cp.preferredDomains)}`
+      )
     });
   }
 
@@ -233,7 +250,7 @@ export function normalizePortfolio() {
       source: "interests",
       title: it.name,
       tags: ["interest"],
-      text: `When I'm not coding, I enjoy ${it.description}.`
+      text: sentences(`My interests include ${it.name}`, it.description)
     });
   });
 
@@ -244,7 +261,10 @@ export function normalizePortfolio() {
       source: "certifications",
       title: `${cert.title} — ${cert.issuer}`,
       tags: ["certification"],
-      text: `I completed ${cert.title} from ${cert.issuer} in ${cert.year}. ${cert.description}`,
+      text: sentences(
+        `I completed ${cert.title} through ${cert.issuer}${cert.year ? ` in ${cert.year}` : ""}`,
+        cert.description
+      ),
       meta: {
         issuer: cert.issuer,
         year: cert.year
@@ -259,11 +279,18 @@ export function normalizePortfolio() {
       source: "education",
       title: `${edu.degree} — ${edu.institution}`,
       tags: ["education"],
-      text: `${edu.degree} at ${edu.institution}. Duration: ${edu.duration}. Courses include ${edu.courses?.join(", ")}. Activities include ${edu.activities?.length ? edu.activities.join(", ") : "academic coursework"}.`,
+      text: sentences(
+        `${edu.degree} at ${edu.institution}${edu.duration ? ` (${edu.duration})` : ""}`,
+        edu.cgpa && `My CGPA is ${edu.cgpa}`,
+        edu.percentage && `I scored ${edu.percentage}`,
+        edu.courses?.length && `My courses included ${list.format(edu.courses)}`,
+        edu.activities?.length && `My activities included ${list.format(edu.activities)}`
+      ),
       meta: {
         location: edu.location,
         status: edu.status,
-        cgpa: edu.cgpa || edu.percentage
+        cgpa: edu.cgpa,
+        percentage: edu.percentage
       }
     });
   });
@@ -275,7 +302,7 @@ export function normalizePortfolio() {
       source: "achievements",
       title: a.title,
       tags: ["achievement"],
-      text: `I earned the ${a.title} in ${a.year}. ${a.description}`
+      text: sentences(`${a.title}${a.year ? ` (${a.year})` : ""}`, a.description)
     });
   });
 
@@ -283,42 +310,65 @@ export function normalizePortfolio() {
   const cps = profile.achievements?.competitiveProgramming;
 
   if (cps?.leetcode) {
+    const { rating, maxRating, percentile, globalRanking, problemsSolved } = cps.leetcode;
     pushChunk(chunks, {
       chunkType: "stat",
       source: "achievements",
       title: "LeetCode Performance",
       tags: ["leetcode", "competitive-programming"],
-      text: `I have a LeetCode rating of ${cps.leetcode.rating} with a maximum rating of ${cps.leetcode.maxRating}. I rank in the top ${cps.leetcode.percentile} globally with a global rank of ${cps.leetcode.globalRanking} and have solved ${cps.leetcode.problemsSolved} problems.`
+      text: sentences(
+        problemsSolved && `I have solved ${problemsSolved} problems on LeetCode`,
+        rating && `My LeetCode rating is ${rating}`,
+        maxRating && `My highest rating is ${maxRating}`,
+        percentile && `I rank in the top ${percentile.replace(/^top\s+/i, "")}`,
+        globalRanking && `My global rank is ${globalRanking}`
+      )
     });
   }
 
   if (cps?.codechef) {
+    const { rating, maxRating, stars, division, problemsSolved } = cps.codechef;
     pushChunk(chunks, {
       chunkType: "stat",
       source: "achievements",
       title: "CodeChef Performance",
       tags: ["codechef", "competitive-programming"],
-      text: `I am a ${cps.codechef.stars} rated CodeChef programmer competing in ${cps.codechef.division}. My rating is ${cps.codechef.rating} with a maximum of ${cps.codechef.maxRating}.`
+      text: sentences(
+        problemsSolved && `I have solved ${problemsSolved} problems on CodeChef`,
+        rating && `My CodeChef rating is ${rating}${stars ? ` (${stars})` : ""}`,
+        maxRating && `My highest rating is ${maxRating}`,
+        division && `I compete in ${division}`
+      )
     });
   }
 
   if (cps?.codeforces) {
+    const { rating, maxRating, rank, problemsSolved } = cps.codeforces;
     pushChunk(chunks, {
       chunkType: "stat",
       source: "achievements",
       title: "Codeforces Performance",
       tags: ["codeforces", "competitive-programming"],
-      text: `I have a Codeforces rating of ${cps.codeforces.rating} with a maximum of ${cps.codeforces.maxRating}. My rank is ${cps.codeforces.rank} and I have solved ${cps.codeforces.problemsSolved} problems.`
+      text: sentences(
+        problemsSolved && `I have solved ${problemsSolved} problems on Codeforces`,
+        rating && `My Codeforces rating is ${rating}`,
+        maxRating && `My highest rating is ${maxRating}`,
+        rank && `My rank is ${rank}`
+      )
     });
   }
 
   if (cps?.geeksforgeeks) {
+    const { problemsSolved, rank } = cps.geeksforgeeks;
     pushChunk(chunks, {
       chunkType: "stat",
       source: "achievements",
-      title: "GeeksForGeeks Performance",
+      title: "GeeksforGeeks Performance",
       tags: ["geeksforgeeks", "competitive-programming"],
-      text: `I have solved ${cps.geeksforgeeks.problemsSolved} problems on GeeksForGeeks and hold a global rank of ${cps.geeksforgeeks.rank}.`
+      text: sentences(
+        problemsSolved && `I have solved ${problemsSolved} problems on GeeksforGeeks`,
+        rank && `My institute rank is ${rank}`
+      )
     });
   }
 
@@ -330,7 +380,11 @@ export function normalizePortfolio() {
       source: "achievements",
       title: "Overall Coding Statistics",
       tags: ["stats"],
-      text: `I have over ${overall.yearsExperience} years of coding experience, made more than ${overall.commits} commits, and solved over ${overall.totalProblemsSolved} algorithmic problems.`
+      text: sentences(
+        overall.totalProblemsSolved && `I have solved ${overall.totalProblemsSolved} problems across LeetCode, CodeChef, Codeforces, and GeeksforGeeks`,
+        overall.yearsExperience && `I have ${overall.yearsExperience} years of coding experience`,
+        overall.commits && `I have made ${overall.commits} commits`
+      )
     });
   }
 
@@ -341,7 +395,11 @@ export function normalizePortfolio() {
       source: "experience",
       title: `${ex.role} at ${ex.organization}`,
       tags: ["experience"],
-      text: `As a ${ex.role} at ${ex.organization}, I ${ex.description}`,
+      text: sentences(
+        `${ex.role} at ${ex.organization}${ex.period ? ` (${ex.period})` : ""}`,
+        ex.description,
+        ex.highlights?.join(". ")
+      ),
       meta: { skills: ex.skills, location: ex.location }
     });
   });
@@ -352,29 +410,35 @@ export function normalizePortfolio() {
   // Summary chunk — enables generic queries like "list your projects" or "what have you built?"
   if (projectList.length > 0) {
     const featuredNames = projectList.filter(p => p.featured).map(p => p.name);
-    const allNames = projectList.map(p => p.name);
+    const otherNames = projectList.filter(p => !p.featured).map(p => p.name);
     pushChunk(chunks, {
       chunkType: "projectSummary",
       source: "projects",
       title: `${name} — Projects Overview`,
       tags: ["project", "summary"],
-      text: `I have built ${allNames.length} software projects. My featured projects are: ${featuredNames.join(", ")}. All my projects include: ${allNames.join(", ")}. These span areas such as ${[...new Set(projectList.map(p => p.category))].join(", ")}.`
+      text: sentences(
+        `My portfolio includes ${projectList.length} ${projectList.length === 1 ? "project" : "projects"}`,
+        featuredNames.length && `Featured work includes ${list.format(featuredNames)}`,
+        otherNames.length && `I also showcase ${list.format(otherNames)}`
+      )
     });
   }
 
   // Individual project chunks
   projectList.forEach(prj => {
-    const desc = prj.description.replace(
-      new RegExp(`^${prj.name}\\s+is\\s+`, "i"),
-      ""
-    );
-
     pushChunk(chunks, {
       chunkType: "project",
       source: "projects",
-      title: `${prj.name} — ${prj.status}`,
-      tags: ["project", prj.category],
-      text: `One of my software projects is ${prj.name}. I built ${prj.name}, ${desc}. I used ${prj.techStack.join(", ")} to implement features such as ${prj.features.join(", ")}.`,
+      title: prj.status ? `${prj.name} — ${prj.status}` : prj.name,
+      tags: ["project", prj.category].filter(Boolean),
+      text: sentences(
+        `${prj.name} — ${prj.description}`,
+        prj.contribution, prj.problem, prj.decision, prj.limitation,
+        ...(prj.architecture || []).map(step => step.title + " — " + step.detail),
+        prj.aliases?.length && "Earlier names include " + prj.aliases.join(", "),
+        prj.techStack?.length && `The project uses ${list.format(prj.techStack)}`,
+        ...(prj.features || [])
+      ),
       meta: prj.links
     });
   });
@@ -386,7 +450,7 @@ export function normalizePortfolio() {
       source: "skills",
       title: `Skills — ${cat}`,
       tags: ["skills", cat],
-      text: `I am proficient in ${skills.join(", ")}.`
+      text: skills.length && `I work with ${list.format(skills)}.`
     });
   });
 

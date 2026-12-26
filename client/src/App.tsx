@@ -1,61 +1,133 @@
-import React, { Suspense } from "react";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { lazy, memo, Suspense, useLayoutEffect, useState, type ComponentType } from "react";
+import { matchPath, BrowserRouter, Navigate, Route, Routes, type Location } from "react-router-dom";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { PortfolioProvider } from "@/contexts/PortfolioContext";
-import ChatbotMotionFixed from "./components/ChatbotMotionFixed";
+import { flightStyles } from "@/scene/tidalPull";
+import usePageFlight from "./components/usePageFlight";
+import Navigation from "./components/Navigation";
+import Sky from "./components/Sky";
+import Footer from "./components/Footer";
+import "./styles/space.css";
+import { metadata } from "./data/metadata";
+import Overview from "./pages/Overview";
+import NotFound from "./pages/NotFound";
 
-const Overview = React.lazy(() => import("./pages/Overview"));
-const About = React.lazy(() => import("./pages/About"));
-const Experience = React.lazy(() => import("./pages/Experience"));
-const Education = React.lazy(() => import("./pages/Education"));
-const Skills = React.lazy(() => import("./pages/Skills"));
-const Coding = React.lazy(() => import("./pages/Coding"));
-const Projects = React.lazy(() => import("./pages/Projects"));
-const Contact = React.lazy(() => import("./pages/Contact"));
-const NotFound = React.lazy(() => import("./pages/NotFound"));
-const Chat = React.lazy(() => import("./pages/Chat"));
+const loaders = {
+  "projects/:slug": () => import("./pages/CaseStudy"),
+  recruiter: () => import("./pages/Recruiter"),
+  about: () => import("./pages/About"),
+  experience: () => import("./pages/Experience"),
+  education: () => import("./pages/Education"),
+  skills: () => import("./pages/Skills"),
+  coding: () => import("./pages/Coding"),
+  projects: () => import("./pages/Projects"),
+  contact: () => import("./pages/Contact"),
+  chat: () => import("./pages/Chat"),
+};
+const pages = Object.entries(loaders).map(([path, load]) => {
+  let loaded: ComponentType | undefined;
+  let pending: Promise<void> | undefined;
+  const Lazy = lazy(load);
+  function Page() {
+    // A preloaded route can mount in one commit, without first rendering
+    // Suspense's loading state. Keep its identity stable through landing.
+    const [View] = useState(() => loaded ?? Lazy);
+    return <View />;
+  }
+  return {
+    path, Page,
+    preload() {
+      if (loaded) return;
+      pending ??= load().then(module => { loaded = module.default; })
+        .finally(() => { pending = undefined; });
+      return pending;
+    },
+  };
+});
+function preload(pathname: string) {
+  return pages.find(page => matchPath("/" + page.path, pathname))?.preload();
+}
 
-const queryClient = new QueryClient();
+function RouteEffects({ pathname, hash, ready }: { pathname: string; hash: string; ready: () => void }) {
+  useLayoutEffect(() => {
+    const meta = metadata(pathname, import.meta.env.VITE_SITE_URL ? new URL(import.meta.env.VITE_SITE_URL).origin : "https://yuvraj-mehta.vercel.app");
+    document.title = meta.title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", meta.url);
+    for (const [key,value] of Object.entries(meta.fields)) {
+      document.querySelector(`meta[name="${key}"],meta[property="${key}"]`)?.setAttribute("content",value);
+    }
+    const schema = document.querySelector('script[type="application/ld+json"]');
+    if (schema) schema.textContent = meta.schema;
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      document.getElementById("main")?.focus({ preventScroll: true });
+    }
+    ready();
+  }, [pathname, hash, ready]);
 
-// Simple loading fallback
-const PageLoader = () => null;
+  return null;
+}
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <PortfolioProvider>
-      <ThemeProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<Overview />} />
-                <Route path="/overview" element={<Overview />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/experience" element={<Experience />} />
-                <Route path="/education" element={<Education />} />
-                <Route path="/skills" element={<Skills />} />
-                <Route path="/coding" element={<Coding />} />
-                <Route path="/projects" element={<Projects />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/chat" element={<Chat />} />
-                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-            {/* Floating portfolio Q&A chat */}
-            <ChatbotMotionFixed />
-          </BrowserRouter>
-        </TooltipProvider>
-      </ThemeProvider>
-    </PortfolioProvider>
-  </QueryClientProvider>
-);
+// The page stays mounted while its wrapper switches from current to
+// departing. Reuse the route tree throughout that switch and landing.
+const PageRoutes = memo(function PageRoutes({ shown }: { shown: Location }) {
+  return (
+    <Routes location={shown}>
+      <Route path="/" element={<Overview />} />
+      <Route path="/projects/gatherly" element={<Navigate replace to="/projects/syncspace" />} />
+      <Route path="/overview" element={<Navigate replace to={"/" + shown.hash} />} />
+      {pages.map(({ path, Page }) => <Route key={path} path={path} element={<Page />} />)}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+});
 
-export default App;
+// Change hit testing in the same commit as the fixed position and aria-hidden.
+// Doing this in the preceding animation frame restyles the old page twice.
+function markDeparting(page: HTMLDivElement | null) {
+  if (page) page.inert = true;
+}
 
+function PageLayers() {
+  const { scene, overlay, content, ready } = usePageFlight(preload);
+  const layers = scene.departing ? [scene.departing.location, scene.current] : [scene.current];
+  return (
+    <>
+      {layers.map(shown => {
+        const leaving = shown === scene.departing?.location;
+        return (
+          <div key={shown.pathname} className="page-content" ref={leaving ? markDeparting : content}
+            aria-hidden={leaving || undefined}
+            style={leaving ? { top: scene.departing?.top } : undefined}>
+            <main id={leaving ? undefined : "main"} tabIndex={-1}>
+              <Suspense fallback={<p className="wrap page route-loading" role="status">Loading…</p>}>
+                <PageRoutes shown={shown} />
+                {!leaving && <RouteEffects pathname={shown.pathname} hash={shown.hash} ready={ready} />}
+              </Suspense>
+            </main>
+            <Footer />
+          </div>
+        );
+      })}
+      <div ref={overlay} className="wormhole" aria-hidden hidden />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <PortfolioProvider>
+        <ThemeProvider>
+          <a className="skip" href="#main">Skip to content</a>
+          <style>{flightStyles}</style>
+          <Sky />
+          <Navigation />
+          <PageLayers />
+        </ThemeProvider>
+      </PortfolioProvider>
+    </BrowserRouter>
+  );
+}

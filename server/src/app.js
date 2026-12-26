@@ -6,11 +6,14 @@ import { logger, errorHandler } from "./middlewares/index.js"
 
 const app = express()
 
+app.disable("x-powered-by")
+app.use((req,res,next)=>{ res.set("X-Content-Type-Options","nosniff"); next(); })
 app.use(cors({
   origin: ALLOWED_ORIGINS,
   methods: ["GET", "POST"],
   credentials: false,
 }))
+app.use(["/api/ask","/api/contact"], express.json({limit:"24kb"}))
 app.use(express.json({ limit: "5mb" })) // IMPORTANT for large payload
 app.use(logger) // Request logging
 

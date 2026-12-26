@@ -15,12 +15,12 @@ export const errorHandler = (err, req, res, next) => {
 
   if (!(error instanceof AppError)) {
     const status = error.status || error.statusCode || 500;
-    const message = error.message || "Internal Server Error";
+    const message = status === 413 ? "Request too large." : status === 400 ? "Invalid request." : "Internal Server Error";
     const code = error.type === "entity.parse.failed" ? "INVALID_JSON" : "INTERNAL_ERROR";
     error = new AppError(message, status, code);
   }
 
-  console.error(`[Error] ${error.status} - ${error.code}: ${error.message}`, err);
+  console.error(`[Error] ${error.status} - ${error.code}`);
 
   res.status(error.status).json({
     success: false,
