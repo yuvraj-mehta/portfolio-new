@@ -228,7 +228,7 @@ export const personalInfo: PersonalInfo = {
   subtitle: "B.Tech CS Student • NIT Patna",
   tagline:
     "Full Stack Developer • B.Tech CS Student • NIT Patna • Passionate about creating impactful digital solutions",
-  email: "yuvraj.mehta532@gmail.com",
+  email: "yuvraj.mehta.pr@gmail.com",
   phone: "+91-9334083113",
   location: "Gaya, Bihar, India",
   currentLocation: "Patna, India",
@@ -278,8 +278,8 @@ export const socialLinks: SocialLinks = {
   },
   twitter: { url: "https://x.com/yuvraj_mehta02", username: "yuvraj_mehta02" },
   email: {
-    url: "mailto:yuvraj.mehta532@gmail.com",
-    address: "yuvraj.mehta532@gmail.com",
+    url: "mailto:yuvraj.mehta.pr@gmail.com",
+    address: "yuvraj.mehta.pr@gmail.com",
   },
 };
 

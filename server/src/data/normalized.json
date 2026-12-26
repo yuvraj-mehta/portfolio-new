@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T16:45:11.203Z",
+  "generatedAt": "2026-12-26T17:21:36.895Z",
   "count": 43,
   "chunks": [
     {
@@ -23,10 +23,10 @@
         "meta",
         "audit"
       ],
-      "text": "The profile for Yuvraj Mehta was generated at 2026-12-26T16:45:10.000Z.",
+      "text": "The profile for Yuvraj Mehta was generated at 2026-12-26T17:21:36.000Z.",
       "meta": {
         "owner": "Yuvraj Mehta",
-        "generatedAt": "2026-12-26T16:45:10.000Z"
+        "generatedAt": "2026-12-26T17:21:36.000Z"
       },
       "shouldEmbed": false
     },
@@ -51,9 +51,9 @@
         "contact",
         "availability"
       ],
-      "text": "You can email me at yuvraj.mehta532@gmail.com. My phone number is +91-9334083113. I am available. I am open to remote, hybrid, and onsite work. My time zone is IST (UTC +5:30).",
+      "text": "You can email me at yuvraj.mehta.pr@gmail.com. My phone number is +91-9334083113. I am available. I am open to remote, hybrid, and onsite work. My time zone is IST (UTC +5:30).",
       "meta": {
-        "email": "yuvraj.mehta532@gmail.com",
+        "email": "yuvraj.mehta.pr@gmail.com",
         "phone": "+91-9334083113",
         "availability": "Available",
         "workModes": [

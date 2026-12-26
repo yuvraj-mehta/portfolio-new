@@ -173,7 +173,7 @@ test("mobile contact sends to the published inbox even without the API", async (
   await page.setViewportSize({ width: 360, height: 800 });
   const sent: URLSearchParams[] = [];
   await page.route("https://formsubmit.co/ajax/**", async (route) => {
-    expect(route.request().url()).toBe("https://formsubmit.co/ajax/yuvraj.mehta532@gmail.com");
+    expect(route.request().url()).toBe("https://formsubmit.co/ajax/yuvraj.mehta.pr@gmail.com");
     sent.push(new URLSearchParams(route.request().postData()!));
     await route.fulfill({ json: { success: "true", message: "Thanks for your submission!" } });
   });
@@ -230,7 +230,7 @@ test("contact keeps the draft during activation, rejection and network errors", 
   await page.getByRole("button", { name: "Compose in Gmail" }).click();
   const draft = new URL((await page.locator("body").getAttribute("data-compose"))!);
   expect(draft.origin).toBe("https://mail.google.com");
-  expect(draft.searchParams.get("to")).toBe("yuvraj.mehta532@gmail.com");
+  expect(draft.searchParams.get("to")).toBe("yuvraj.mehta.pr@gmail.com");
   expect(draft.searchParams.get("body")).toContain("Hello Yuvraj");
   expect(draft.searchParams.get("body")).toContain("test@example.com");
   expect(attempts).toBe(3);

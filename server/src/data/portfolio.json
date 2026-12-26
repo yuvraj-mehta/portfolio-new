@@ -1,7 +1,7 @@
 {
   "meta": {
     "owner": "Yuvraj Mehta",
-    "generatedAt": "2026-12-26T16:45:10.000Z",
+    "generatedAt": "2026-12-26T17:21:36.000Z",
     "source": "server/src/data/portfolio.json",
     "version": "2026-12-26"
   },
@@ -10,7 +10,7 @@
     "title": "Full Stack Developer",
     "subtitle": "B.Tech CS Student • NIT Patna",
     "tagline": "Full Stack Developer and computer science student at NIT Patna. I build real-time web applications and the APIs behind them.",
-    "email": "yuvraj.mehta532@gmail.com",
+    "email": "yuvraj.mehta.pr@gmail.com",
     "phone": "+91-9334083113",
     "location": "Gaya, Bihar, India",
     "currentLocation": "Patna, India",
